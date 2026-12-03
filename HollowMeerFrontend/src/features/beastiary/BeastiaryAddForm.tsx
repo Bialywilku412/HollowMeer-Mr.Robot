@@ -1,8 +1,8 @@
+import { useState, type FormEvent } from "react";
 import { useFetch } from "../../hooks/useFetch";
 import type { Beast } from "../../types/Beast";
 import type { BeastData } from "../../api/beasts";
 import * as regionsApi from "../../api/regions";
-import { useState, type FormEvent } from "react";
 
 type BeastFormProps = {
     editingBeast: Beast | null;

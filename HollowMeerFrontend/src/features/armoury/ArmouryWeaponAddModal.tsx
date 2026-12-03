@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { ArmouryWeaponForm } from "./ArmouryWeaponForm";
-import "./Armoury.css"
 import type { Weapon } from "../../types/Weapon";
 import type { WeaponData } from "../../api/weapons";
+import "./Armoury.css"
 
 type WeaponModalProps = {
     editingWeapon: Weapon | null;

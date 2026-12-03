@@ -1,9 +1,9 @@
+import { useFetch } from "../../hooks/useFetch";
+import { useState, type FormEvent } from "react";
 import type { WeaponData } from "../../api/weapons";
 import type { Weapon } from "../../types/Weapon";
 import * as weaponTypesApi from "../../api/weaponTypes";
 import * as weaponConditionsApi from "../../api/weaponConditions";
-import { useFetch } from "../../hooks/useFetch";
-import { useState, type FormEvent } from "react";
 
 type WeaponFormProps = {
     editingWeapon: Weapon | null;

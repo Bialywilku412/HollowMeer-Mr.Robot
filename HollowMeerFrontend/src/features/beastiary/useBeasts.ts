@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { BeastData } from "../../api/beasts";
-import * as beastsApi from "../../api/beasts";
 import { useFetch } from "../../hooks/useFetch";
 import { useSave } from "../../hooks/useSave";
+import type { BeastData } from "../../api/beasts";
+import * as beastsApi from "../../api/beasts";
 
 export function useBeasts() {
     const [search, setSearch] = useState("");

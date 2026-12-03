@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { type BeastData } from "../../api/beasts";
 import { useBeast } from "./useBeast";
+import { type BeastData } from "../../api/beasts";
 import BeastAddModal from "./BeastiaryAddModal";
 import "../armoury/Armoury.css";
 

@@ -1,9 +1,11 @@
 using Hollowmeer.Api.Dtos;
 using Hollowmeer.Api.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Hollowmeer.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class WeaponTypesController : ControllerBase

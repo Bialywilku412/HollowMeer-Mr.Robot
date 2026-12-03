@@ -3,10 +3,12 @@ import { Link, useNavigate, useParams } from "react-router";
 import { type WeaponData } from "../../api/weapons";
 import WeaponAddModal from "./ArmouryWeaponAddModal";
 import { useWeapon } from "./useWeapon";
+import { useAuth } from "../../auth/AuthContext";
 import "./Armoury.css"
 
 function ArmouryWeaponDetailPage()
-{
+{   
+    const { user } = useAuth();
     const { id } = useParams();
     const navigate = useNavigate();
     const {
@@ -57,7 +59,9 @@ function ArmouryWeaponDetailPage()
                 </dl>
                 <div className="detail-actions">
                     <Link className="btn" to="/armoury">Back to weapons</Link>
-                    <button className="btn btn--danger" onClick={handleDelete}>delete</button>
+                    {user?.role === "quartermaster" && (
+                        <button className="btn btn--danger" onClick={handleDelete}>delete</button>
+                    )}
                     <button className="btn" onClick={() => setShowModal(true)}>Edit</button>
                 </div>
             </div>

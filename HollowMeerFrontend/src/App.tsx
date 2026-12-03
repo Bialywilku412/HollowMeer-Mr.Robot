@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router";
-import { HomePage } from "./pages/Homepage";
+import { RegisterPage } from "./auth/RegisterPage";
 import Armoury from "./features/armoury/ArmouryPage";
 import ArmouryWeaponDetailPage from "./features/armoury/ArmouryWeaponDetailPage";
 import { Layout } from "./components/Layout";
@@ -14,6 +14,8 @@ import { QuartermasterFunctions } from "./features/yard/QuartermasterFunctions";
 import { YardBooking } from "./features/yard/YardBooking";
 import Archive from "./features/archive/ArchivePage";
 import {Locations} from "./pages/Locations"
+import { LoginPage } from "./auth/LoginPage";
+import { ProtectedRoute } from "./auth/ProtectedRoute";
 
 
 export default function App() {
@@ -21,7 +23,14 @@ export default function App() {
     <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Locations />} />
-          <Route path="armoury" element={<Armoury />} />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+
+          <Route path="armoury"
+          element={
+            <ProtectedRoute>
+              <Armoury />
+            </ProtectedRoute>} />
           <Route path="archive" element={<Archive />} />
           <Route path="armoury/:id" element={<ArmouryWeaponDetailPage />} />
           <Route path="beastiary" element={<BeastiaryPage />}/>

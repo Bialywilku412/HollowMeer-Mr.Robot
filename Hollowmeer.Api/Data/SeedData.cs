@@ -21,6 +21,23 @@ public static class SeedData
             );
         };
 
+        if (!await context.Users.AnyAsync())
+        {
+            context.Users.AddRange(
+                new User 
+                { 
+                    Username = "quartermaster",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("quartermaster"),
+                    Role = "quartermaster"
+                },
+                new User 
+                { 
+                    Username = "warrior",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("warrior"),
+                }
+            );
+        }
+
         if (!await context.Regions.AnyAsync())
         {
             context.Regions.AddRange(

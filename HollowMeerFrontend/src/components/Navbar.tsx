@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
-import { NavLink } from 'react-router';
+import { NavLink, Link } from 'react-router';
+import { useAuth } from "../auth/AuthContext";
 import "../styles/navbar.css";
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [profileOpen, setProfileOpen] = useState(false);
+    const { user, logout } = useAuth();
     const navRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -40,7 +42,11 @@ function Navbar() {
                     Profile
                 </button>
                 <ul className={`profile-list ${profileOpen ? 'show' : ''}`}>
-                    <li><NavLink className='btn' to="login.html">Login</NavLink></li>
+                    {user ? (
+            <button onClick={logout}>Log out ({user.username})</button>
+            ) : (
+                <Link to="/login">Log in</Link>
+            )}
                     <li><NavLink className='btn' to="register.html">Register</NavLink></li>
                 </ul>
             </nav>

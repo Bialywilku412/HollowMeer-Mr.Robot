@@ -1,9 +1,11 @@
 using Hollowmeer.Api.Dtos;
 using Hollowmeer.Api.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Hollowmeer.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class WeaponsController : ControllerBase
@@ -41,6 +43,7 @@ public class WeaponsController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "quartermaster")]
     public async Task<ActionResult<WeaponDto>> Update(int id, UpdateWeaponDto dto)
     {
         var updated = await _weapons.UpdateAsync(id, dto);

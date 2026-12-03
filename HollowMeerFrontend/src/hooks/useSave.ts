@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { errorMessage } from "../api/http";
 
 export function useSave() {
   const [saving, setSaving] = useState(false);
@@ -11,7 +12,7 @@ export function useSave() {
       await action();
       return true;
     } catch (err) {
-      setSaveError(err instanceof Error ? err.message : fallback);
+      setSaveError(errorMessage(err, fallback));
       return false;
     } finally {
       setSaving(false);

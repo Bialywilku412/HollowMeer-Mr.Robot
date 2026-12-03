@@ -13,6 +13,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Beast>().Navigation(b => b.Region).AutoInclude();
         modelBuilder.Entity<Weapon>().Navigation(w => w.WeaponType).AutoInclude();
         modelBuilder.Entity<Weapon>().Navigation(w => w.WeaponCondition).AutoInclude();
+         modelBuilder.Entity<User>().HasIndex(u => u.Username).IsUnique();
     }
 
     public DbSet<Beast> Beasts => Set<Beast>();
@@ -21,4 +22,5 @@ public class AppDbContext : DbContext
     public DbSet<Weapon> Weapons => Set<Weapon>();
     public DbSet<WeaponType> WeaponTypes => Set<WeaponType>();
     public DbSet<WeaponCondition> WeaponConditions => Set<WeaponCondition>();
+    public DbSet<User> Users => Set<User>();
 }

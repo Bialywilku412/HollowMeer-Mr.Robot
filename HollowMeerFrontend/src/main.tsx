@@ -8,11 +8,14 @@ import './styles/parchment.css'
 import './styles/buttons.css'
 import './styles/decorations.css'
 import App from './App.tsx'
+import { AuthProvider } from './auth/AuthContext.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )

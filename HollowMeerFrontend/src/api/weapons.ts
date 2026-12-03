@@ -1,5 +1,5 @@
 import type { Weapon } from "../types/Weapon";
-import { baseUrl, errorFromResponse } from "./http";
+import { apiFetch, baseUrl, errorFromResponse } from "./http";
 
 type WeaponResponse = {
     id: number;
@@ -43,7 +43,7 @@ export async function getAll(search?: string): Promise<Weapon[]> {
     const url = search
         ? `${baseUrl}/api/weapons?search=${encodeURIComponent(search)}`
         : `${baseUrl}/api/weapons`;
-    const response = await fetch(url);
+    const response = await apiFetch(url);
     if(!response.ok) {
         throw await errorFromResponse(response);
     }
@@ -52,7 +52,7 @@ export async function getAll(search?: string): Promise<Weapon[]> {
 }
 
 export async function getById(id: number): Promise<Weapon> {
-    const response = await fetch(`${baseUrl}/api/weapons/${id}`);
+    const response = await apiFetch(`${baseUrl}/api/weapons/${id}`);
     if(!response.ok) {
         throw await errorFromResponse(response);
     }
@@ -61,7 +61,7 @@ export async function getById(id: number): Promise<Weapon> {
 }
 
 export async function update(id: number, data: WeaponData): Promise<Weapon> {
-    const response = await fetch(`${baseUrl}/api/weapons/${id}`, {
+    const response = await apiFetch(`${baseUrl}/api/weapons/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(toRequestBody(data)),
@@ -74,7 +74,7 @@ export async function update(id: number, data: WeaponData): Promise<Weapon> {
 }
 
 export async function remove(id: number): Promise<void> {
-    const response = await fetch(`${baseUrl}/api/weapons/${id}`, {
+    const response = await apiFetch(`${baseUrl}/api/weapons/${id}`, {
         method: "DELETE"
     });
     if(!response.ok) {
@@ -83,7 +83,7 @@ export async function remove(id: number): Promise<void> {
 }
 
 export async function create(data: WeaponData) : Promise<Weapon> {
-    const response = await fetch(`${baseUrl}/api/weapons`, {
+    const response = await apiFetch(`${baseUrl}/api/weapons`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(toRequestBody(data)),

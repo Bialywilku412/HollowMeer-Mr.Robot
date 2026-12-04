@@ -13,6 +13,7 @@ export function BeastAddForm({ editingBeast, onSave} : BeastFormProps){
     const [name, setName] = useState(editingBeast?.name ?? "");
     const [regionId, setRegionId] = useState(editingBeast?.region.id ?? 0,);
     const [description, setDescription] = useState(editingBeast?.description ?? "");
+    const [isDangerous, setIsDangerous] = useState(editingBeast?.isDangerous ?? false);
     const [imageUrl, setImageUrl] = useState(editingBeast?.imageUrl ?? "");
     const [formError, setFormError] = useState<string | null>(null);
     const [saving, setSaving] = useState(false);
@@ -32,6 +33,7 @@ export function BeastAddForm({ editingBeast, onSave} : BeastFormProps){
             name,
             regionId,
             description,
+            isDangerous,
             imageUrl
         });
 
@@ -40,6 +42,7 @@ export function BeastAddForm({ editingBeast, onSave} : BeastFormProps){
             setName("");
             setRegionId(0);
             setDescription("");
+            setIsDangerous(false);
             setImageUrl("");
         }
     }

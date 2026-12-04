@@ -15,7 +15,8 @@ function BeastiaryDetailPage()
             error,
             saveError,
             updateBeast,
-            deleteBeast
+            deleteBeast,
+            toggleDangerous
         } = useBeast(Number(id));
     const [showModal, setShowModal] = useState(false);
 
@@ -26,6 +27,12 @@ function BeastiaryDetailPage()
    
     async function handleUpdate(data: BeastData) {
         const response = await updateBeast(data);
+        if (response) setShowModal(false);
+        return response;
+    }
+
+    async function handleToggleDangerous() {
+        const response = await toggleDangerous();
         if (response) setShowModal(false);
         return response;
     }

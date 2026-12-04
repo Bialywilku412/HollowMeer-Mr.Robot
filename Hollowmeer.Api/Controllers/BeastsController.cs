@@ -48,4 +48,12 @@ public class BeastsController : ControllerBase
         var updated = await _beasts.UpdateAsync(id, dto);
         return updated is null ? NotFound() : Ok(updated);
     }
+
+    [HttpPatch("{id:int}/dangerous")]
+    [Authorize(Roles = "quartermaster")]
+    public async Task<ActionResult<BeastDto>> SetDangerous(int id, MarkDangerousBeastDto dto)
+    {
+        var updated = await _beasts.SetDangerousAsync(id, dto.IsDangerous);
+        return updated is null ? NotFound() : Ok(updated);
+    }
 }

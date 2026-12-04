@@ -21,11 +21,18 @@ export function useBeast(id: number) {
         }, "Could not save the weapon.");
     }
 
-  function deleteBeast() {
-    return runSave(async () => {
-      await beastsApi.remove(id);
-    }, "Could not delete the weapon.");
-  }
+    function toggleDangerous() {
+        return runSave(async () => {
+            const updated = await beastsApi.setDangerous(id, !beast?.isDangerous);
+            setBeast(updated);
+        }, "Could not change the danger mark.");
+    }
+
+    function deleteBeast() {
+      return runSave(async () => {
+        await beastsApi.remove(id);
+      }, "Could not delete the weapon.");
+    }
 
   return {
     beast,
@@ -35,6 +42,7 @@ export function useBeast(id: number) {
     saveError,
     updateBeast,
     deleteBeast,
+    toggleDangerous,
     showModal,
     setShowModal
   };

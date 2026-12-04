@@ -41,6 +41,7 @@ public class BeastService : IBeastService
             Name = dto.Name,
             Region = region,
             Description = dto.Description,
+            IsDangerous = dto.IsDangerous,
             ImageUrl = dto.ImageUrl
         };
 
@@ -60,6 +61,7 @@ public class BeastService : IBeastService
         beast.Name = dto.Name;
         beast.Region = region;
         beast.Description = dto.Description;
+        beast.IsDangerous = dto.IsDangerous;
         beast.ImageUrl = dto.ImageUrl;
         await _beasts.SaveChangesAsync();
 
@@ -75,6 +77,17 @@ public class BeastService : IBeastService
         await _beasts.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<BeastDto> SetDangerousAsync(int id, bool isDangerous)
+    {
+        var beast = await _beasts.GetByIdAsync(id);
+        if (beast is null) return null;
+
+        beast.IsDangerous = isDangerous;
+
+        await _beasts.SaveChangesAsync();
+        return BeastMapper.ToDto(beast);
     }
 
     private async Task<Region> GetRequiredRegionAsync(int regionId)

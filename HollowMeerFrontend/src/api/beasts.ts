@@ -6,6 +6,7 @@ type BeastResponse = {
     name: string;
     region: { id: number; name: string };
     description: string;
+    isDangerous: boolean;
     imageUrl: string
 }
 
@@ -13,6 +14,7 @@ export type BeastData = {
     name: string;
     regionId: number;
     description: string;
+    isDangerous: boolean;
     imageUrl: string;
 }
 
@@ -22,6 +24,7 @@ function toBeast(raw: BeastResponse): Beast {
         name: raw.name,
         region: raw.region,
         description: raw.description,
+        isDangerous: raw.isDangerous,
         imageUrl: raw.imageUrl
     };
 }
@@ -31,6 +34,7 @@ function toRequestBody(data: BeastData) {
         name: data.name,
         regionId: data.regionId,
         description: data.description,
+        isDangerous: data.isDangerous,
         imageUrl: data.imageUrl
     }
 }
@@ -90,4 +94,17 @@ export async function create(data: BeastData) : Promise<Beast> {
 
     const raw: BeastResponse = await response.json();
     return toBeast(raw);
+}
+
+export async function setDangerous(id: number, isDangerous: boolean) : Promise<Beast> {
+    const response = await apiFetch(`${baseUrl}/api/beasts/${id}/dangerous`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify( {isDangerous} ),
+    });
+    if(!response.ok) {
+        throw await errorFromResponse(response);
+    }
+
+    return toBeast(await response.json());
 }

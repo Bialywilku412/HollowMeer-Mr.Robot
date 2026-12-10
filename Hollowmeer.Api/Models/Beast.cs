@@ -9,4 +9,6 @@ public class Beast : IEntity
     public string Description { get; set; }
     public string ImageUrl { get; set; }
 
+    public ICollection<Quest> Quests { get; set; } = new List<Quest>();
+
 }

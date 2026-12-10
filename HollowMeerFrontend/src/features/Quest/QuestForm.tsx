@@ -11,7 +11,8 @@ type QuestFormProps = {
         village: string,
         departureDate: string,
         date: number,
-        partySize: number
+        partySize: number,
+        reward: number
     ) => void;
     onUpdate: (quest: Quest) => void;
     onCancel: () => void;
@@ -31,6 +32,7 @@ export function QuestForm({
     const [departureDate, setDepartureDate] = useState(editingQuest?.departureDate ?? "");
     const [date, setDate] = useState(editingQuest?.date ?? 0);
     const [partySize, setPartySize] = useState(editingQuest?.partySize ?? 1);
+    const [reward, setReward] = useState(editingQuest?.reward ?? 0);
 
     function handleSubmit(event: FormEvent) {
         event.preventDefault();
@@ -42,7 +44,8 @@ export function QuestForm({
             !village.trim() ||
             !departureDate ||
             date <= 0 ||
-            partySize <= 0
+            partySize <= 0 ||
+            reward < 0
         ) {
             return;
         }
@@ -55,7 +58,8 @@ export function QuestForm({
                 village,
                 departureDate,
                 date,
-                partySize
+                partySize,
+                reward
             });
         } else {
             onAdd(
@@ -65,7 +69,8 @@ export function QuestForm({
                 village,
                 departureDate,
                 date,
-                partySize
+                partySize,
+                reward
             );
         }
     }
@@ -80,6 +85,7 @@ export function QuestForm({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Quest name"
+                required
             />
 
             <label>Host username</label>
@@ -88,6 +94,7 @@ export function QuestForm({
                 onChange={(e) => setHost(e.target.value)}
                 placeholder="Host"
                 disabled={!!editingQuest}
+                required
             />
 
             <label>Description</label>
@@ -95,6 +102,7 @@ export function QuestForm({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Description"
+                required
             />
 
             <label>Village</label>
@@ -102,6 +110,7 @@ export function QuestForm({
                 value={village}
                 onChange={(e) => setVillage(e.target.value)}
                 placeholder="Village"
+                required
             />
 
             <label>Departure date</label>
@@ -109,6 +118,7 @@ export function QuestForm({
                 type="date"
                 value={departureDate}
                 onChange={(e) => setDepartureDate(e.target.value)}
+                required
             />
 
             <label>Expected days</label>
@@ -117,6 +127,7 @@ export function QuestForm({
                 min="1"
                 value={date}
                 onChange={(e) => setDate(Number(e.target.value))}
+                required
             />
 
             <label>Party size</label>
@@ -125,6 +136,16 @@ export function QuestForm({
                 min="1"
                 value={partySize}
                 onChange={(e) => setPartySize(Number(e.target.value))}
+                required
+            />
+
+            <label>Reward</label>
+            <input
+                type="number"
+                min="0"
+                value={reward}
+                onChange={(e) => setReward(Number(e.target.value))}
+                required
             />
 
             <button type="submit">

@@ -11,5 +11,6 @@ export type Quest = {
     departureDate: string;
     date: number;
     partySize: number;
+    reward: number
     isCanceled: boolean;
 };

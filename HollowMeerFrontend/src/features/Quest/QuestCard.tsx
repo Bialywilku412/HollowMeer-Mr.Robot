@@ -14,10 +14,16 @@ export function QuestCard({ quest, onDelete, onEdit }: QuestCardProps) {
             <p><strong>Host:</strong> {quest.host.username}</p>
             <p><strong>Description:</strong> {quest.description}</p>
             <p><strong>Village:</strong> {quest.village}</p>
-            <p><strong>Beast:</strong> {quest.beast?.name ?? "No beast assigned"}</p>
+            <p>
+            <strong>Beasts:</strong>{" "}
+            {(quest.beasts ?? []).map((beast) => (
+            <span key={beast.id}>{beast.name}</span>
+                ))}
+            </p>
             <p><strong>Departure:</strong> {quest.departureDate}</p>
             <p><strong>Duration:</strong> {quest.date} days</p>
             <p><strong>Party size:</strong> {quest.partySize}</p>
+            <p><strong>Party size:</strong> {quest.reward}</p>
             <p><strong>Status:</strong> {quest.isCanceled ? "Cancelled" : "Active"}</p>
 
             <button

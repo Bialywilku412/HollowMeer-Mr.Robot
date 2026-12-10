@@ -66,4 +66,29 @@ export async function create(data: QuestData) : Promise<Quest> {
     const raw: QuestResponse = await response.json();
     return toQuest(raw);
 }
+export async function update(id: number, updated: QuestData) : Promise<Quest>
+{
+    const response = await fetch(`${baseUrl}/api/quests/${id}`, {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(toRequestBody(updated))
+    });
+        if (!response.ok) {
+            throw await errorFromResponse(response);
+        }
+        const raw: QuestResponse = await response.json();
+        return toQuest(raw);
+
+}
+export async function Delete(id: number,) : Promise<void>
+{
+     const response = await fetch(`${baseUrl}/api/quests/${id}`, {
+        method: "DELETE"
+    });
+    if(!response.ok) {
+        throw await errorFromResponse(response);
+    }
+
+}
+
 

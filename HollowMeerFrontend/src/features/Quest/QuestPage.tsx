@@ -16,6 +16,7 @@ const {
   setData: setQuests,
 } = useFetch(QuestsApi.GetAll, []);
 const [editingQuest, setEditingQuest] = useState<Quest | null>(null);
+const [saveError, setSaveError] = useState<string | null>(null);
 
 
 
@@ -33,12 +34,24 @@ const [editingQuest, setEditingQuest] = useState<Quest | null>(null);
                      );
                  }
         }
-        function onUpdate(updated: Quest)
-        {
-            setQuests(quests.map((q) => (q.id === updated.id ? updated: q)));
-            setEditingQuest(null);
+       async function OnUpdate(updated: Quest) {
+        try {
+        const saved = await QuestsApi.update(updated.id, {
+            name: updated.name,
+            host: updated.host,
+            description: updated.description,
+            date: updated.date
 
+        });
+        setQuests((quests ?? []).map((p) => (p.id === saved.id ? saved : p)));
+        setEditingQuest(null);
+        (null);
+        } catch (err) {
+        setSaveError(
+            err instanceof Error ? err.message : "Could not save the product.",
+        );
         }
+  }
         function startEditing(quest: Quest)
         {
             setEditingQuest(quest);
@@ -47,9 +60,18 @@ const [editingQuest, setEditingQuest] = useState<Quest | null>(null);
         {
             setEditingQuest(null);
         }
-        function deleteProduct(id: number)
+       async function deleteProduct(id: number)
         {
-            setQuests(quests.filter((q) => q.id !== id))
+               try {
+            await QuestsApi.Delete(id);
+
+        setQuests((quests ?? []).filter((q) => q.id !== id));
+
+    } catch (err) {
+        setSaveError(
+            err instanceof Error ? err.message : "Could not delete the quest."
+        );
+    }
         }
 
         if (loading) {
@@ -68,15 +90,15 @@ const [editingQuest, setEditingQuest] = useState<Quest | null>(null);
             <h1>Quest Page</h1>
             <p>Welcome to the Quest Page!</p>
             <QuestList 
-            quests={quests}
+            quests={quests ??  []}
             onEdit={startEditing}
             onDelete={deleteProduct}
             />
             <QuestForm
             key={editingQuest?.id ?? "new"}
             editingQuest={editingQuest}
-            onAdd={onAdd}
-            onUpdate={onUpdate}
+            onAdd={onAdd }
+            onUpdate={OnUpdate}
             onCancel={onCancel}
              />
             

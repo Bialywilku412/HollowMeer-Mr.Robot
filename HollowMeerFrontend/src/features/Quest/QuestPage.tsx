@@ -91,7 +91,7 @@ const [saveError, setSaveError] = useState<string | null>(null);
 
 
     return (
-        <main className="quest-page">
+        <main >
             <h1>Quest Page</h1>
             <p>Welcome to the Quest Page!</p>
             <QuestList 
@@ -99,7 +99,7 @@ const [saveError, setSaveError] = useState<string | null>(null);
             onEdit={startEditing}
             onDelete={deleteProduct}
             />
-            <QuestForm
+            <QuestForm 
             key={editingQuest?.id ?? "new"}
             editingQuest={editingQuest}
             onAdd={onAdd}

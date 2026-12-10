@@ -9,7 +9,7 @@ type QuestCardProps =
 export function QuestCard({quest, onDelete, onEdit} :QuestCardProps)
 {
     return (
-    <div key={quest.id} className="quest-card">
+    <div key={quest.id} className="parchment">
         <h2>{quest.name}</h2>
         <p><strong>Host:</strong> {quest.host}</p>
         <p><strong>Description:</strong> {quest.description}</p>

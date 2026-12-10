@@ -3,7 +3,7 @@ import type { Quest } from "./Quest";
 type QuestFormProps =
 {
     editingQuest: Quest | null;
-    onAdd: (name: string, host: string, description: string, date: number ) => void;
+    onAdd: (name: string, host: string, description: string, date: string ) => void;
     onUpdate: (quest: Quest) => void;
     onCancel: () => void;
 }
@@ -12,14 +12,14 @@ export function QuestForm({editingQuest, onAdd, onUpdate, onCancel }: QuestFormP
         const [name, setName] = useState(editingQuest?.name ?? "");
         const [host, setHost] = useState(editingQuest?.host ?? "");
         const [description, setDescription] = useState(editingQuest?.description ?? "");
-        const [date, setDate] = useState(editingQuest?.date ?? 0);
+        const [date, setDate] = useState(editingQuest?.date ?? "");
         const [editingid, setEditingId] = useState<number | null>(null);
     
 
         function handleSubmit(event: FormEvent)
         {
             event.preventDefault();
-            if(name.trim() === "" || host.trim() === "" || description.trim() === "" || date === 0 )
+            if(name.trim() === "" || host.trim() === "" || description.trim() === "" || date.trim() === "" )
                 {
                     return;
                 }
@@ -31,7 +31,7 @@ export function QuestForm({editingQuest, onAdd, onUpdate, onCancel }: QuestFormP
                 {
                     onAdd(name, host, description, date);
                 }
-            setDate(0);
+            setDate("");
             setName("");
             setDescription("");
             setHost("");
@@ -68,7 +68,7 @@ export function QuestForm({editingQuest, onAdd, onUpdate, onCancel }: QuestFormP
         type="number"
         value={date}
         placeholder="Date"
-         onChange={(event) => setDate(Number(event.target.value))}
+        onChange={(event) => setDate(event.target.value)}
       />
       <br></br>
       <button type="submit">{editingQuest ? "Save" : "Add"}</button>

@@ -40,7 +40,7 @@ export function QuestForm({editingQuest, onAdd, onUpdate, onCancel }: QuestFormP
 
 
         return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="parchment">
       <h2>{editingQuest ? "Edit": "Add quest"}</h2>
       <h3>Name</h3>
       <input

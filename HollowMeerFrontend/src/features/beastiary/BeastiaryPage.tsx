@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { BeastData } from "../../api/beasts";
+import { useBeasts } from "./useBeasts";
 import BeastiaryTable from "./BeastiaryTabel";
 import BeastAddModal from "./BeastiaryAddModal";
-import { useBeasts } from "./useBeasts";
+import type { BeastData } from "../../api/beasts";
 import "../armoury/Armoury.css";
 
 function BeastiaryPage() {

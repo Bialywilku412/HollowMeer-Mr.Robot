@@ -14,7 +14,7 @@ namespace Hollowmeer.Api.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("Hollowmeer.Api.Models.Beast", b =>
                 {
@@ -27,8 +27,10 @@ namespace Hollowmeer.Api.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDangerous")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -40,6 +42,9 @@ namespace Hollowmeer.Api.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("RegionId");
+
+                    b.HasIndex("Name", "RegionId")
+                        .IsUnique();
 
                     b.ToTable("Beasts");
                 });

@@ -41,9 +41,14 @@ public static class SeedData
         if (!await context.Regions.AnyAsync())
         {
             context.Regions.AddRange(
-                new Region { Name = "Forest" },
-                new Region { Name = "Dungeon" },
-                new Region { Name = "Desert" }
+                new Region { Name = "Forest road" },
+                new Region { Name = "Northern range" },
+                new Region { Name = "Marsh" },
+                new Region { Name = "Ford" },
+                new Region { Name = "Western meadows" },
+                new Region { Name = "West valley" },
+                new Region { Name = "Old mines" },
+                new Region { Name = "Lake" }
             );
             await context.SaveChangesAsync();
         };
@@ -52,44 +57,67 @@ public static class SeedData
         {
             context.WeaponTypes.AddRange(
                 new WeaponType { Name = "Sword" },
-                new WeaponType { Name = "Dagger" },
-                new WeaponType { Name = "Bow" }
+                new WeaponType { Name = "Two-handed sword" },
+                new WeaponType { Name = "Crossbow" },
+                new WeaponType { Name = "Shield" },
+                new WeaponType { Name = "Rope" },
+                new WeaponType { Name = "Lantern" },
+                new WeaponType { Name = "Lockpick" },
+                new WeaponType { Name = "Trap" }
             );
             await context.SaveChangesAsync();
-        };
+        }
 
         if (!await context.WeaponConditions.AnyAsync())
         {
             context.WeaponConditions.AddRange(
-                new WeaponCondition { Name = "New" },
-                new WeaponCondition { Name = "Used" },
-                new WeaponCondition { Name = "Broken" }
+                new WeaponCondition { Name = "Good" },
+                new WeaponCondition { Name = "Worn" },
+                new WeaponCondition { Name = "Damaged" }
             );
             await context.SaveChangesAsync();
-        };
+        }
 
         if (!await context.Beasts.AnyAsync())
         {
-            var regions = await context.Regions.OrderBy(r => r.Id).ToListAsync();
+            var region = await context.Regions.ToDictionaryAsync(r => r.Name);
+
             context.Beasts.AddRange(
-                new Beast { Name = "Monster1", Region = regions[0], Description = "aaaaaaa", ImageUrl = "/data/aaa" },
-                new Beast { Name = "Monster2", Region = regions[1], Description = "bbbbbbb", ImageUrl = "/data/aaa" },
-                new Beast { Name = "Monster3", Region = regions[2], Description = "ccccccc", ImageUrl = "/data/aaa" }
+                new Beast { Name = "Wolf", Region = region["Forest road"], Description = "A pack that harasses the farmers along the forest road; returns every autumn.", ImageUrl = "/beasts/veenwolf.svg" },
+                new Beast { Name = "Wolf", Region = region["Northern range"], Description = "Bigger and greyer than the wolves of the forest road.", ImageUrl = "" },
+                new Beast { Name = "Wyvern", Region = region["Marsh"], Description = "Has learned which day the market is.", ImageUrl = "/beasts/asdraak.svg" },
+                new Beast { Name = "Mill ghost", Region = region["Ford"], Description = "Stops the mill wheel at midnight.", ImageUrl = "/beasts/mistkruiper.svg" },
+                new Beast { Name = "Rabbit", Region = region["Western meadows"], Description = "Nobody believes it until they have been to the western meadows.", ImageUrl = "" },
+                new Beast { Name = "Grave warden", Region = region["West valley"], Description = "Guards the burial mounds; only comes out at night.", ImageUrl = "/beasts/grafwachter.svg" },
+                new Beast { Name = "Iron beetle", Region = region["Northern range"], Description = "A shell so hard that swords glance off it.", ImageUrl = "/beasts/ijzerkever.svg" },
+                new Beast { Name = "Horned lake serpent", Region = region["Lake"], Description = "Pulls fishermen off the jetty into the water.", ImageUrl = "/beasts/meerhoornslang.svg" },
+                new Beast { Name = "Mine kobold", Region = region["Old mines"], Description = "Steals lanterns and tools.", ImageUrl = "/beasts/mijnkobold.svg" },
+                new Beast { Name = "Shadow marten", Region = region["Old mines"], Description = "Fast and shy; only bites when cornered.", ImageUrl = "/beasts/schaduwmarter.svg" },
+                new Beast { Name = "Oak keeper", Region = region["Forest road"], Description = "An old tree spirit; leaves you alone if you stay on the path.", ImageUrl = "/beasts/eikenhoeder.svg" }
             );
-        };
+        }
 
         if (!await context.Weapons.AnyAsync())
         {
-            var regions = await context.Regions.OrderBy(r => r.Id).ToListAsync();
-            var weaponTypes = await context.WeaponTypes.OrderBy(w => w.Id).ToListAsync();
-            var weaponConditions = await context.WeaponConditions.OrderBy(w => w.Id).ToListAsync();
-            context.Weapons.AddRange(
-                new Weapon { Name = "Weapon1", WeaponType = weaponTypes[0], WeaponCondition = weaponConditions[0], Note = "Note1" },
-                new Weapon { Name = "Weapon2", WeaponType = weaponTypes[1], WeaponCondition = weaponConditions[1], Note = "Note2" },
-                new Weapon { Name = "Weapon3", WeaponType = weaponTypes[2], WeaponCondition = weaponConditions[2], Note = "Note3" }
-            );
-        };
+            var type = await context.WeaponTypes.ToDictionaryAsync(t => t.Name);
+            var condition = await context.WeaponConditions.ToDictionaryAsync(c => c.Name);
 
+            context.Weapons.AddRange(
+                new Weapon { Name = "Regret", WeaponType = type["Two-handed sword"], WeaponCondition = condition["Worn"], isDangerous = true, Note = "Heavy; trained members only." },
+                new Weapon { Name = "Shortsword I", WeaponType = type["Sword"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
+                new Weapon { Name = "Shortsword II", WeaponType = type["Sword"], WeaponCondition = condition["Worn"], isDangerous = false, Note = "Tip slightly bent." },
+                new Weapon { Name = "Crossbow I", WeaponType = type["Crossbow"], WeaponCondition = condition["Good"], isDangerous = true, Note = "String replaced in spring." },
+                new Weapon { Name = "Crossbow II", WeaponType = type["Crossbow"], WeaponCondition = condition["Damaged"], isDangerous = true, Note = "Trigger sometimes sticks." },
+                new Weapon { Name = "Round shield", WeaponType = type["Shield"], WeaponCondition = condition["Worn"], isDangerous = false, Note = "Dent on the left side." },
+                new Weapon { Name = "Tower shield", WeaponType = type["Shield"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
+                new Weapon { Name = "Rope (20 m)", WeaponType = type["Rope"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
+                new Weapon { Name = "Rope (10 m)", WeaponType = type["Rope"], WeaponCondition = condition["Worn"], isDangerous = false, Note = "Frayed at one end." },
+                new Weapon { Name = "Lantern I", WeaponType = type["Lantern"], WeaponCondition = condition["Damaged"], isDangerous = false, Note = "Leaks oil." },
+                new Weapon { Name = "Lantern II", WeaponType = type["Lantern"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
+                new Weapon { Name = "Lockpick set", WeaponType = type["Lockpick"], WeaponCondition = condition["Good"], isDangerous = false, Note = "One hook missing." },
+                new Weapon { Name = "Bear trap (800 lb)", WeaponType = type["Trap"], WeaponCondition = condition["Good"], isDangerous = true, Note = "Nobody has ever dared to set it." }
+            );
+        }
         await context.SaveChangesAsync();
     }
 }

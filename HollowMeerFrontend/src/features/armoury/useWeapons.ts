@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { WeaponData } from "../../api/weapons";
-import * as weaponsApi from "../../api/weapons";
 import { useFetch } from "../../hooks/useFetch";
 import { useSave } from "../../hooks/useSave";
+import type { WeaponData } from "../../api/weapons";
+import * as weaponsApi from "../../api/weapons";
 
 export function useWeapons() {
     const [search, setSearch] = useState("");

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { type WeaponData } from "../../api/weapons";
-import WeaponAddModal from "./ArmouryWeaponAddModal";
 import { useWeapon } from "./useWeapon";
 import { useAuth } from "../../auth/AuthContext";
+import { type WeaponData } from "../../api/weapons";
+import WeaponAddModal from "./ArmouryWeaponAddModal";
 import "./Armoury.css"
 
 function ArmouryWeaponDetailPage()

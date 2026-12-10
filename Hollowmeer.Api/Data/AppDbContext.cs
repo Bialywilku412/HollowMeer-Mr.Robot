@@ -13,7 +13,8 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Beast>().Navigation(b => b.Region).AutoInclude();
         modelBuilder.Entity<Weapon>().Navigation(w => w.WeaponType).AutoInclude();
         modelBuilder.Entity<Weapon>().Navigation(w => w.WeaponCondition).AutoInclude();
-         modelBuilder.Entity<User>().HasIndex(u => u.Username).IsUnique();
+        modelBuilder.Entity<User>().HasIndex(u => u.Username).IsUnique();
+        modelBuilder.Entity<Beast>().HasIndex(b => new { b.Name, b.RegionId}).IsUnique();
     }
 
     public DbSet<Beast> Beasts => Set<Beast>();

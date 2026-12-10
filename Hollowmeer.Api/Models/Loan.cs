@@ -1,0 +1,14 @@
+namespace Hollowmeer.Api.Models;
+
+public class Loan : IEntity
+{
+    public int Id { get; set; }
+    public int WeaponId { get; set; }
+    public Weapon Weapon { get; set; }
+    public int UserId { get; set; }
+    public User User { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime? ReturnedDate { get; set; }
+    public string? Note { get; set; }
+
+}

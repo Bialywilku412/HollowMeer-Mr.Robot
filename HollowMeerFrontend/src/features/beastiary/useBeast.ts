@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useFetch } from "../../hooks/useFetch";
 import { useSave } from "../../hooks/useSave";
 import type { BeastData } from "../../api/beasts";
@@ -11,7 +10,6 @@ export function useBeast(id: number) {
         error,
         setData: setBeast,
     } = useFetch(() => beastsApi.getById(id), [id]);
-    const [showModal, setShowModal] = useState(false);
     const { saving, saveError, runSave } = useSave();
 
     function updateBeast(data: BeastData) {
@@ -43,7 +41,5 @@ export function useBeast(id: number) {
     updateBeast,
     deleteBeast,
     toggleDangerous,
-    showModal,
-    setShowModal
   };
 }

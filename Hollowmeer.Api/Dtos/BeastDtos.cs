@@ -19,7 +19,7 @@ public record CreateBeastDto
     public string Name { get; init; } = string.Empty;
     [Required]
     public int RegionId { get; init; }
-    public bool IsDangerous { get; init; }
+    [Required]
     public string Description { get; init; }
     public string ImageUrl { get; init; }
 }
@@ -31,7 +31,7 @@ public record UpdateBeastDto
     public string Name { get; init; } = string.Empty;
     [Required]
     public int RegionId { get; init; }
-    public bool IsDangerous { get; init; }
+    [Required]
     public string Description { get; init; }
     public string ImageUrl { get; init; }
 }

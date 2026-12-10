@@ -8,6 +8,6 @@ public class Beast : IEntity
     public Region Region { get; set; } = null!;
     public string Description { get; set; }
     public bool IsDangerous { get; set; }
-    public string ImageUrl { get; set; }
+    public string? ImageUrl { get; set; }
 
 }

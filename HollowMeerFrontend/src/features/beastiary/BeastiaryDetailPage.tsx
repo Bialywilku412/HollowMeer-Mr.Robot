@@ -59,6 +59,7 @@ function BeastiaryDetailPage()
                 <dl className="weapon-stats">
                     <dt>Region</dt> <dd>{beast.region.name}</dd>
                     <dt>Description</dt> <dd>{beast.description}</dd>
+                    <dt>Dangerous</dt> <dd>{beast.isDangerous ? "Dangerous" : "Neutral"}</dd>
                 </dl>
                 {beast.imageUrl && (
                         <img className="beast-drawing" src={beast.imageUrl} alt={beast.name} />
@@ -67,6 +68,7 @@ function BeastiaryDetailPage()
                     <Link className="btn" to="/beastiary">Back to beastiary</Link>
                     <button className="btn btn--danger" onClick={handleDelete}>delete</button>
                     <button className="btn" onClick={() => setShowModal(true)}>Edit</button>
+                    <button className="btn btn--danger" onClick={handleToggleDangerous}>Toogle dangerous</button>
                 </div>
             </div>
         </>

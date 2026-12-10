@@ -1,14 +1,17 @@
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { Quest } from "../../types/Quest";
+import type { Beast } from "../../types/Beast";
+import * as BeastsApi from "../../api/beasts";
 
 type QuestFormProps = {
     editingQuest: Quest | null;
     onAdd: (
         name: string,
-        host: string,
+        hostId: number,
         description: string,
         village: string,
+        beastIds: number[],
         departureDate: string,
         date: number,
         partySize: number,
@@ -25,21 +28,60 @@ export function QuestForm({
     onCancel
 }: QuestFormProps) {
 
+    const [beasts, setBeasts] = useState<Beast[]>([]);
+    const [loadingBeasts, setLoadingBeasts] = useState(true);
+    const [beastError, setBeastError] = useState<string | null>(null);
+
     const [name, setName] = useState(editingQuest?.name ?? "");
-    const [host, setHost] = useState(editingQuest?.host.username ?? "");
+    const [hostId, setHostId] = useState(editingQuest?.host.id ?? 0);
     const [description, setDescription] = useState(editingQuest?.description ?? "");
     const [village, setVillage] = useState(editingQuest?.village ?? "");
-    const [departureDate, setDepartureDate] = useState(editingQuest?.departureDate ?? "");
-    const [date, setDate] = useState(editingQuest?.date ?? 0);
+
+    const [selectedBeastIds, setSelectedBeastIds] = useState<number[]>(
+        editingQuest?.beasts.map(beast => beast.id) ?? []
+    );
+
+    const [departureDate, setDepartureDate] = useState(
+        editingQuest?.departureDate.slice(0, 10) ?? ""
+    );
+    const [date, setDate] = useState(editingQuest?.date ?? 1);
     const [partySize, setPartySize] = useState(editingQuest?.partySize ?? 1);
     const [reward, setReward] = useState(editingQuest?.reward ?? 0);
+
+    useEffect(() => {
+        async function loadBeasts() {
+            try {
+                const result = await BeastsApi.getAll();
+                setBeasts(result);
+            } catch (error) {
+                setBeastError(
+                    error instanceof Error
+                        ? error.message
+                        : "Could not load beasts."
+                );
+            } finally {
+                setLoadingBeasts(false);
+            }
+        }
+
+        loadBeasts();
+    }, []);
+
+    function handleBeastChange(event: React.ChangeEvent<HTMLSelectElement>) {
+        const ids = Array.from(
+            event.target.selectedOptions,
+            option => Number(option.value)
+        );
+
+        setSelectedBeastIds(ids);
+    }
 
     function handleSubmit(event: FormEvent) {
         event.preventDefault();
 
         if (
             !name.trim() ||
-            !host.trim() ||
+            hostId <= 0 ||
             !description.trim() ||
             !village.trim() ||
             !departureDate ||
@@ -51,22 +93,32 @@ export function QuestForm({
         }
 
         if (editingQuest) {
-            onUpdate({
-                ...editingQuest,
-                name,
-                description,
-                village,
-                departureDate,
-                date,
-                partySize,
-                reward
-            });
+           if (editingQuest) {
+    onUpdate({
+        ...editingQuest,
+        name,
+        host: {
+            ...editingQuest.host,
+            id: hostId
+        },
+        description,
+        village,
+        beasts: beasts.filter(beast =>
+            selectedBeastIds.includes(beast.id)
+        ),
+        departureDate,
+        date,
+        partySize,
+        reward
+    });
+}
         } else {
             onAdd(
                 name,
-                host,
+                hostId,
                 description,
                 village,
+                selectedBeastIds,
                 departureDate,
                 date,
                 partySize,
@@ -82,42 +134,73 @@ export function QuestForm({
 
             <label>Name</label>
             <input
+                type="text"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={e => setName(e.target.value)}
                 placeholder="Quest name"
                 required
             />
 
-            <label>Host username</label>
-            <input
-                value={host}
-                onChange={(e) => setHost(e.target.value)}
-                placeholder="Host"
-                disabled={!!editingQuest}
-                required
-            />
+            <label>Host ID</label>
+          <input
+              type="number"
+              min="1"
+              value={hostId || ""}
+              onChange={e => setHostId(Number(e.target.value))}
+              placeholder="Enter host ID"
+              required
+          />
 
             <label>Description</label>
             <input
+                type="text"
                 value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={e => setDescription(e.target.value)}
                 placeholder="Description"
                 required
             />
 
             <label>Village</label>
             <input
+                type="text"
                 value={village}
-                onChange={(e) => setVillage(e.target.value)}
+                onChange={e => setVillage(e.target.value)}
                 placeholder="Village"
                 required
             />
+
+            <label>Beasts</label>
+
+            {loadingBeasts ? (
+                <p>Loading beasts...</p>
+            ) : beastError ? (
+                <p className="error">{beastError}</p>
+            ) : (
+                <>
+                    <select
+                        multiple
+                        value={selectedBeastIds.map(String)}
+                        onChange={handleBeastChange}
+                        size={Math.min(Math.max(beasts.length, 3), 8)}
+                    >
+                        {beasts.map(beast => (
+                            <option key={beast.id} value={beast.id}>
+                                {beast.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    <small>
+                        Hold Ctrl (Windows) or Cmd (Mac) to select multiple beasts.
+                    </small>
+                </>
+            )}
 
             <label>Departure date</label>
             <input
                 type="date"
                 value={departureDate}
-                onChange={(e) => setDepartureDate(e.target.value)}
+                onChange={e => setDepartureDate(e.target.value)}
                 required
             />
 
@@ -126,7 +209,7 @@ export function QuestForm({
                 type="number"
                 min="1"
                 value={date}
-                onChange={(e) => setDate(Number(e.target.value))}
+                onChange={e => setDate(Number(e.target.value))}
                 required
             />
 
@@ -135,7 +218,7 @@ export function QuestForm({
                 type="number"
                 min="1"
                 value={partySize}
-                onChange={(e) => setPartySize(Number(e.target.value))}
+                onChange={e => setPartySize(Number(e.target.value))}
                 required
             />
 
@@ -144,11 +227,11 @@ export function QuestForm({
                 type="number"
                 min="0"
                 value={reward}
-                onChange={(e) => setReward(Number(e.target.value))}
+                onChange={e => setReward(Number(e.target.value))}
                 required
             />
 
-            <button type="submit">
+            <button type="submit" disabled={loadingBeasts || !!beastError}>
                 {editingQuest ? "Save" : "Add"}
             </button>
 

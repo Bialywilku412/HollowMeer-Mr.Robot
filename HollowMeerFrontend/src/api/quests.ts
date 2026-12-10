@@ -15,34 +15,32 @@ type QuestResponse = {
     date: number;
     partySize: number;
     reward: number;
-    isCanceled: boolean;
+    isCancelled: boolean;
 };
 
 export type QuestData = {
     name: string;
-    host: string;
+    hostId: number;
     description: string;
     village: string;
-    beasts: Beast[];
+    beastIds: number[];
     departureDate: string;
     date: number;
     partySize: number;
     reward: number;
-    isCanceled: boolean;
 };
 
 function toRequestBody(data: QuestData) {
     return {
         name: data.name,
-        host: data.host,
+        hostId: data.hostId,
         description: data.description,
         village: data.village,
-        beasts: data.beasts,
+        beastIds: data.beastIds,
         departureDate: data.departureDate,
         date: data.date,
         partySize: data.partySize,
         reward: data.reward,
-        isCanceled: data.isCanceled,
     };
 }
 
@@ -53,12 +51,12 @@ function toQuest(response: QuestResponse): Quest {
         host: response.host,
         description: response.description,
         village: response.village,
-        beasts: response.beasts,
+        beasts: response.beasts ?? [],
         departureDate: response.departureDate,
         date: response.date,
         partySize: response.partySize,
         reward: response.reward,
-        isCanceled: response.isCanceled,
+        isCanceled: response.isCancelled,
     };
 }
 

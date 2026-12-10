@@ -1,16 +1,134 @@
 
+/* ================================
+   QUEST PAGE
+================================ */
 
-/* Quest card layout */
-/* Quest cards arranged in one vertical column */
+.quest-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    color: #382719;
+}
+
+/* ================================
+   QUEST FORM - PARCHMENT STYLE
+================================ */
+
+
+/* QUEST FORM LABELS */
+.parchment label {
+    display: block;
+    width: 100%;
+    margin: 12px 0 5px;
+    color: #4b2c18;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* QUEST FORM INPUTS */
+.parchment input[type="text"],
+.parchment input[type="text"],
+.parchment input[type="number"],
+.parchment input[type="date"] {
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    margin: 0 0 12px;
+
+    background: #fff3dc;
+    color: #382719;
+
+    border: 2px solid #8a603c;
+    border-radius: 8px;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+}
+
+/* INPUT FOCUS */
+.parchment input:focus {
+    outline: none;
+    border-color: #638d45;
+    box-shadow: 0 0 8px rgba(99, 141, 69, 0.5);
+}
+
+/* BEAST MULTI-SELECT */
+.parchment select {
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+    min-height: 140px;
+    padding: 12px;
+    margin-bottom: 10px;
+
+    background: #fff3dc;
+    color: #382719;
+
+    border: 2px solid #8a603c;
+    border-radius: 8px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+}
+
+
+/* ================================
+   FORM BUTTONS
+================================ */
+
+.quest-page form button {
+    background: linear-gradient(#638d45, #42652d);
+    color: #fff8e8;
+
+    border: 2px solid #344b24;
+    padding: 12px 22px;
+    margin-top: 10px;
+
+    border-radius: 6px;
+    cursor: pointer;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 0 #34401f;
+    transition: all 0.2s ease;
+}
+
+.quest-page form button:hover:not(:disabled) {
+    background: linear-gradient(#7eaa5b, #527b37);
+    transform: translateY(-2px);
+}
+
+.quest-page form button:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #34401f;
+}
+
+.quest-page form button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ================================
+   QUEST CARDS
+================================ */
+
 .quest-container {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 15px;
+    justify-content: center;
+    gap: 20px;
     width: 100%;
 }
+.quest-description {
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
 
-/* Individual wooden quest cards */
 .quest-card {
     box-sizing: border-box;
 
@@ -37,7 +155,6 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Hover effect */
 .quest-card:hover {
     transform: translateY(-3px);
     box-shadow:
@@ -45,7 +162,6 @@
         0 8px 12px rgba(0, 0, 0, 0.4);
 }
 
-/* Quest title and details */
 .quest-card h2 {
     color: #4b2c18;
     margin-top: 0;
@@ -58,6 +174,7 @@
 }
 
 /* Edit button */
+
 .edit-button {
     background: linear-gradient(#638d45, #42652d);
     color: #fff8e8;
@@ -77,6 +194,7 @@
 }
 
 /* Delete button */
+
 .quest-card .delete-button {
     background: linear-gradient(#b95743, #8e3027);
     color: #fff3e8;
@@ -93,28 +211,31 @@
 .quest-card .delete-button:hover {
     background: linear-gradient(#d16c52, #a43d30);
 }
-.quest-page section,
 
-.quest-page form  input[type="text"],
-.quest-page form  input[type="number"] {
-    width: 30%;
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 2px solid #422514;
-    border-radius: 5px;
-    box-sizing: border-box;
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 600px) {
+    .quest-page {
+        padding: 12px;
+    }
+
+    .quest-page form {
+        padding: 20px;
+        margin: 15px auto;
+    }
+
+    .quest-page form h2 {
+        font-size: 23px;
+    }
+
+    .quest-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .quest-card {
+        max-width: 100%;
+    }
 }
-.quest-page form button {
-    background: linear-gradient(#638d45, #42652d);
-    color: #fff8e8;
-    border: 2px solid #344b24;
-    padding: 10px 20px;
-    margin-right: 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: Georgia, serif;
-    font-weight: bold;
-    box-shadow: 0 3px 0 #34401f;
-}
-
-

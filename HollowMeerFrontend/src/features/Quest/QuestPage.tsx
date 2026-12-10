@@ -8,7 +8,6 @@ import * as QuestsApi from "../../api/quests";
 import { useFetch } from "../../hooks/useFetch";
 
 export function QuestPage() {
-
     const {
         data: quests,
         loading,
@@ -20,52 +19,50 @@ export function QuestPage() {
     const [saveError, setSaveError] = useState<string | null>(null);
 
     async function onAdd(
-        name: string,
-        host: string,
-        description: string,
-        village: string,
-        departureDate: string,
-        date: number,
-        partySize: number,
-        reward: number
-    ) {
-        try {
-            const created = await QuestsApi.create({
-                name,
-                host,
-                description,
-                village,
-                beasts: [],
-                departureDate,
-                date,
-                partySize,
-                reward,
-                isCanceled: false
-            });
+    name: string,
+    hostId: number,
+    description: string,
+    village: string,
+    beastIds: number[],
+    departureDate: string,
+    date: number,
+    partySize: number,
+    reward: number
+) {
+    try {
+        const created = await QuestsApi.create({
+            name,
+            hostId,
+            description,
+            village,
+            beastIds,
+            departureDate,
+            date,
+            partySize,
+            reward,
+        });
 
-            setQuests([...(quests ?? []), created]);
-            setSaveError(null);
-
-        } catch (err) {
-            setSaveError(
-                err instanceof Error ? err.message : "Could not save quest."
-            );
-        }
+        setQuests([...(quests ?? []), created]);
+        setSaveError(null);
+    } catch (err) {
+        setSaveError(
+            err instanceof Error ? err.message : "Could not save quest."
+        );
     }
+}
 
     async function onUpdate(updated: Quest) {
         try {
             const saved = await QuestsApi.update(updated.id, {
                 name: updated.name,
-                host: updated.host.username,
+                hostId: updated.host.id,
                 description: updated.description,
                 village: updated.village,
-                beasts: updated.beasts,
+                beastIds: updated.beasts.map((beast) => beast.id),
                 departureDate: updated.departureDate,
                 date: updated.date,
                 partySize: updated.partySize,
                 reward: updated.reward,
-                isCanceled: updated.isCanceled
             });
 
             setQuests((quests ?? []).map((q) =>
@@ -74,7 +71,6 @@ export function QuestPage() {
 
             setEditingQuest(null);
             setSaveError(null);
-
         } catch (err) {
             setSaveError(
                 err instanceof Error ? err.message : "Could not update quest."
@@ -96,7 +92,6 @@ export function QuestPage() {
 
             setQuests((quests ?? []).filter((q) => q.id !== id));
             setSaveError(null);
-
         } catch (err) {
             setSaveError(
                 err instanceof Error ? err.message : "Could not delete quest."
@@ -111,10 +106,12 @@ export function QuestPage() {
     if (error) {
         return <p>{error}</p>;
     }
-console.log("Quests:", quests);
-console.log("Loading:", loading);
-console.log("Error:", error);
-console.log("Save error:", saveError);
+
+    console.log("Quests:", quests);
+    console.log("Loading:", loading);
+    console.log("Error:", error);
+    console.log("Save error:", saveError);
+
     return (
         <main>
             <h1>Quest Page</h1>

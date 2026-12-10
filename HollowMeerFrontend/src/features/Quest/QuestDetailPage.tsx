@@ -60,7 +60,7 @@ export function QuestDetailsPage() {
         <div className="quest-details-page">
             <div className="parchment">
                 <button
-                    className="back-button"
+                    className="btn"
                     onClick={() => navigate("/quests")}
                 >
                     ← Back to quests

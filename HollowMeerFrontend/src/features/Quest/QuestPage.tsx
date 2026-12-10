@@ -6,6 +6,7 @@ import { QuestList } from "./QuestList";
 import { QuestForm } from "./QuestForm";
 import * as QuestsApi from "../../api/quests";
 import { useFetch } from "../../hooks/useFetch";
+import { useAuth } from "../../auth/AuthContext";
 
 export function QuestPage() {
     const {
@@ -17,6 +18,9 @@ export function QuestPage() {
 
     const [editingQuest, setEditingQuest] = useState<Quest | null>(null);
     const [saveError, setSaveError] = useState<string | null>(null);
+    const { user } = useAuth();
+    const isQuartermaster =
+        user?.role?.toLowerCase() === "quartermaster";
 
     async function onAdd(
     name: string,
@@ -125,13 +129,14 @@ export function QuestPage() {
                 onDelete={deleteQuest}
             />
 
+            {isQuartermaster && (
             <QuestForm
-                key={editingQuest?.id ?? "new"}
                 editingQuest={editingQuest}
                 onAdd={onAdd}
                 onUpdate={onUpdate}
                 onCancel={onCancel}
             />
+        )}
         </main>
     );
 }

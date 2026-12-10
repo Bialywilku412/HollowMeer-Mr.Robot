@@ -47,6 +47,7 @@ export function QuestForm({
     const [date, setDate] = useState(editingQuest?.date ?? 1);
     const [partySize, setPartySize] = useState(editingQuest?.partySize ?? 1);
     const [reward, setReward] = useState(editingQuest?.reward ?? 0);
+    const [isCanceled, setIsCanceled] = useState(editingQuest?.isCanceled ?? false);
 
     useEffect(() => {
         async function loadBeasts() {
@@ -109,7 +110,8 @@ export function QuestForm({
         departureDate,
         date,
         partySize,
-        reward
+        reward,
+        isCanceled
     });
 }
         } else {
@@ -230,6 +232,20 @@ export function QuestForm({
                 onChange={e => setReward(Number(e.target.value))}
                 required
             />
+            {editingQuest && (
+    <>
+        <label>
+            <input
+                type="checkbox"
+                checked={isCanceled}
+                onChange={e => setIsCanceled(e.target.checked)}
+            />
+            Cancelled quest
+        </label>
+    </>
+)}
+            
+
 
             <button type="submit" disabled={loadingBeasts || !!beastError}>
                 {editingQuest ? "Save" : "Add"}

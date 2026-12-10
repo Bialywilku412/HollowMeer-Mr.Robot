@@ -1,6 +1,6 @@
-
 import type { Quest } from "../../types/Quest";
 import { useNavigate } from "react-router";
+import { useAuth } from "../../auth/AuthContext";
 
 type QuestCardProps = {
     quest: Quest;
@@ -10,6 +10,10 @@ type QuestCardProps = {
 
 export function QuestCard({ quest, onDelete, onEdit }: QuestCardProps) {
     const navigate = useNavigate();
+    const { user } = useAuth();
+
+const isQuartermaster =
+    user?.role?.toLowerCase() === "quartermaster";
 
     return (
         <div
@@ -47,25 +51,29 @@ export function QuestCard({ quest, onDelete, onEdit }: QuestCardProps) {
             <p><strong>Reward:</strong> {quest.reward}</p>
             <p><strong>Status:</strong> {quest.isCanceled ? "Cancelled" : "Active"}</p>
 
-            <button
-                className="edit-button"
-                onClick={(event) => {
-                    event.stopPropagation();
-                    onEdit(quest);
-                }}
-            >
-                Edit
-            </button>
+           {isQuartermaster && (
+    <>
+        <button
+            className="edit-button"
+            onClick={(event) => {
+                event.stopPropagation();
+                onEdit(quest);
+            }}
+        >
+            Edit
+        </button>
 
-            <button
-                className="delete-button"
-                onClick={(event) => {
-                    event.stopPropagation();
-                    onDelete(quest.id);
-                }}
-            >
-                Delete
-            </button>
+        <button
+            className="delete-button"
+            onClick={(event) => {
+                event.stopPropagation();
+                onDelete(quest.id);
+            }}
+        >
+            Delete
+        </button>
+    </>
+)}
         </div>
     );
 }

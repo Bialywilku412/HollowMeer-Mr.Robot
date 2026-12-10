@@ -1,0 +1,15 @@
+import type { Beast } from "./Beast";
+import type { User } from "./User";
+
+export type Quest = {
+    id: number;
+    name: string;
+    host: User;
+    description: string;
+    village: string;
+    beasts: Beast[];
+    departureDate: string;
+    date: number;
+    partySize: number;
+    isCanceled: boolean;
+};

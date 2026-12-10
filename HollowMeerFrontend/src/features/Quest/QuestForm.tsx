@@ -1,84 +1,142 @@
+
 import { useState, type FormEvent } from "react";
-import type { Quest } from "./Quest";
-type QuestFormProps =
-{
+import type { Quest } from "../../types/Quest";
+
+type QuestFormProps = {
     editingQuest: Quest | null;
-    onAdd: (name: string, host: string, description: string, date: number ) => void;
+    onAdd: (
+        name: string,
+        host: string,
+        description: string,
+        village: string,
+        departureDate: string,
+        date: number,
+        partySize: number
+    ) => void;
     onUpdate: (quest: Quest) => void;
     onCancel: () => void;
-}
-export function QuestForm({editingQuest, onAdd, onUpdate, onCancel }: QuestFormProps)
-    {
-        const [name, setName] = useState(editingQuest?.name ?? "");
-        const [host, setHost] = useState(editingQuest?.host ?? "");
-        const [description, setDescription] = useState(editingQuest?.description ?? "");
-        const [date, setDate] = useState(editingQuest?.date ?? 0);
-        const [editingid, setEditingId] = useState<number | null>(null);
-    
+};
 
-        function handleSubmit(event: FormEvent)
-        {
-            event.preventDefault();
-            if(name.trim() === "" || host.trim() === "" || description.trim() === "" || date === 0 )
-                {
-                    return;
-                }
-            if(editingQuest)
-                {
-                    onUpdate({id: editingQuest.id ,name, host, description, date });
-                }
-            else
-                {
-                    onAdd(name, host, description, date);
-                }
-            setDate(0);
-            setName("");
-            setDescription("");
-            setHost("");
-            
+export function QuestForm({
+    editingQuest,
+    onAdd,
+    onUpdate,
+    onCancel
+}: QuestFormProps) {
+
+    const [name, setName] = useState(editingQuest?.name ?? "");
+    const [host, setHost] = useState(editingQuest?.host.username ?? "");
+    const [description, setDescription] = useState(editingQuest?.description ?? "");
+    const [village, setVillage] = useState(editingQuest?.village ?? "");
+    const [departureDate, setDepartureDate] = useState(editingQuest?.departureDate ?? "");
+    const [date, setDate] = useState(editingQuest?.date ?? 0);
+    const [partySize, setPartySize] = useState(editingQuest?.partySize ?? 1);
+
+    function handleSubmit(event: FormEvent) {
+        event.preventDefault();
+
+        if (
+            !name.trim() ||
+            !host.trim() ||
+            !description.trim() ||
+            !village.trim() ||
+            !departureDate ||
+            date <= 0 ||
+            partySize <= 0
+        ) {
+            return;
         }
 
-
-        return (
-    <form onSubmit={handleSubmit} className="parchment">
-      <h2>{editingQuest ? "Edit": "Add quest"}</h2>
-      <h3>Name</h3>
-      <input
-        type="text"
-        value={name}
-        placeholder="Name"
-        onChange={(event) => setName(event.target.value)}
-      />
-      <h3>Host</h3>
-      <input
-        type="text"
-        value={host}
-        placeholder="Host"
-        onChange={(event) => setHost(event.target.value)}
-      />
-      <h3>Description</h3> 
-      <input
-        type="text"
-        value={description}
-        placeholder="Description"
-        onChange={(event) => setDescription(event.target.value)}
-      />
-      <h3>Date</h3>
-      <input
-        type="number"
-        value={date}
-        placeholder="Date"
-        onChange={(event) => setDate(Number(event.target.value))}
-      />
-      <br></br>
-      <button type="submit">{editingQuest ? "Save" : "Add"}</button>
-      {editingQuest && (
-        <button type="button" onClick={onCancel}>
-          Cancel
-        </button>
-      )}
-
-    </form>
-
-);
+        if (editingQuest) {
+            onUpdate({
+                ...editingQuest,
+                name,
+                description,
+                village,
+                departureDate,
+                date,
+                partySize
+            });
+        } else {
+            onAdd(
+                name,
+                host,
+                description,
+                village,
+                departureDate,
+                date,
+                partySize
+            );
+        }
     }
+
+    return (
+        <form onSubmit={handleSubmit} className="parchment">
+
+            <h2>{editingQuest ? "Edit Quest" : "Add Quest"}</h2>
+
+            <label>Name</label>
+            <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Quest name"
+            />
+
+            <label>Host username</label>
+            <input
+                value={host}
+                onChange={(e) => setHost(e.target.value)}
+                placeholder="Host"
+                disabled={!!editingQuest}
+            />
+
+            <label>Description</label>
+            <input
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Description"
+            />
+
+            <label>Village</label>
+            <input
+                value={village}
+                onChange={(e) => setVillage(e.target.value)}
+                placeholder="Village"
+            />
+
+            <label>Departure date</label>
+            <input
+                type="date"
+                value={departureDate}
+                onChange={(e) => setDepartureDate(e.target.value)}
+            />
+
+            <label>Expected days</label>
+            <input
+                type="number"
+                min="1"
+                value={date}
+                onChange={(e) => setDate(Number(e.target.value))}
+            />
+
+            <label>Party size</label>
+            <input
+                type="number"
+                min="1"
+                value={partySize}
+                onChange={(e) => setPartySize(Number(e.target.value))}
+            />
+
+            <button type="submit">
+                {editingQuest ? "Save" : "Add"}
+            </button>
+
+            {editingQuest && (
+                <button type="button" onClick={onCancel}>
+                    Cancel
+                </button>
+            )}
+
+        </form>
+    );
+}

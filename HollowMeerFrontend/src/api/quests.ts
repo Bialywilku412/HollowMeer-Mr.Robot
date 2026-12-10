@@ -1,4 +1,4 @@
-import type { Quest } from "../features/Quest/Quest";
+import type { Quest } from "../types/Quest";
 import { baseUrl, errorFromResponse } from "./http";
 
 type QuestResponse = {

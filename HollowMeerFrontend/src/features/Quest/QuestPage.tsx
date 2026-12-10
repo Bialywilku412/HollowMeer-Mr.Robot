@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./QuestPage.css"
-import { type Quest } from "./Quest";
+import { type Quest } from "../../types/Quest";
 import { QuestList } from "./QuestList";
 import { QuestForm } from "./QuestForm";
 import * as QuestsApi from "../../api/quests";

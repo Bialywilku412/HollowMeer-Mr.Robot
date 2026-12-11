@@ -1,7 +1,7 @@
 @baseUrl = http://localhost:5259
 @username = quartermaster
 @password = quartermaster
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidW5pcXVlX25hbWUiOiJxdWFydGVybWFzdGVyIiwicm9sZSI6InF1YXJ0ZXJtYXN0ZXIiLCJleHAiOjE3OTY5NTAxNTZ9.IrFvCzhlD37vguDoqW2cITojH9cdT7Ln30aCvtkiGGw
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidW5pcXVlX25hbWUiOiJxdWFydGVybWFzdGVyIiwicm9sZSI6InF1YXJ0ZXJtYXN0ZXIiLCJleHAiOjE3OTcwMjA4MTh9.6BwszpvlvY78tnfh9LR5WPSIN2eVB0xu8HnCAUXFfug
 
 ### Login
 # @name login
@@ -15,6 +15,8 @@ Content-Type: application/json
 
 ### Get all quests
 GET {{baseUrl}}/api/quests
+Authorization: Bearer {{login.response.body.$.token}}
+
 
 ### Get one beast
 GET {{baseUrl}}/api/quests/2

@@ -1,8 +1,9 @@
+import { useState, type FormEvent } from "react";
 import { useFetch } from "../../hooks/useFetch";
 import type { Beast } from "../../types/Beast";
 import type { BeastData } from "../../api/beasts";
 import * as regionsApi from "../../api/regions";
-import { useState, type FormEvent } from "react";
+import { useAuth } from "../../auth/AuthContext";
 
 type BeastFormProps = {
     editingBeast: Beast | null;
@@ -10,9 +11,11 @@ type BeastFormProps = {
 }
 
 export function BeastAddForm({ editingBeast, onSave} : BeastFormProps){
+    const { user } = useAuth();
     const [name, setName] = useState(editingBeast?.name ?? "");
     const [regionId, setRegionId] = useState(editingBeast?.region.id ?? 0,);
     const [description, setDescription] = useState(editingBeast?.description ?? "");
+    const [isDangerous, setIsDangerous] = useState(editingBeast?.isDangerous ?? false);
     const [imageUrl, setImageUrl] = useState(editingBeast?.imageUrl ?? "");
     const [formError, setFormError] = useState<string | null>(null);
     const [saving, setSaving] = useState(false);
@@ -32,6 +35,7 @@ export function BeastAddForm({ editingBeast, onSave} : BeastFormProps){
             name,
             regionId,
             description,
+            isDangerous,
             imageUrl
         });
 
@@ -40,6 +44,7 @@ export function BeastAddForm({ editingBeast, onSave} : BeastFormProps){
             setName("");
             setRegionId(0);
             setDescription("");
+            setIsDangerous(false);
             setImageUrl("");
         }
     }
@@ -78,12 +83,22 @@ export function BeastAddForm({ editingBeast, onSave} : BeastFormProps){
                         onChange={(event) => setDescription(event.target.value)}
                     />
                 </label>
+                { user?.role == "quartermaster" ? 
+                <label> Dangerous?
+                    <input
+                        type="checkbox"
+                        className="item-form"
+                        checked={isDangerous}
+                        onChange={(event) => setIsDangerous(event.target.checked)}
+                    />
+                </label>
+                : "" }
                 <label> Drawing: 
                     <input
                         type="file"
+                        accept="image/*"
                         className="item-form"
-                        value={imageUrl ?? ""}
-                        onChange={(event) => setImageUrl(event.target.value)}
+                        onChange={(event) => setImageUrl(event.target.files?.[0]?.name ?? "")}
                     />
                 </label>
                 <button 

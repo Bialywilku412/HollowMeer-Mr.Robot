@@ -5,5 +5,6 @@ export type Beast = {
     name: string,
     region: Region,
     description: string,
+    isDangerous: boolean,
     imageUrl: string | null
 }

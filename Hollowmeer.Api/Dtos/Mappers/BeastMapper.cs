@@ -14,6 +14,7 @@ public static class BeastMapper
             Name = beast.Region.Name
         },
         Description = beast.Description,
+        IsDangerous = beast.IsDangerous,
         ImageUrl = beast.ImageUrl
     };
 }

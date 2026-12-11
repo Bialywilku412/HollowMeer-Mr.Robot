@@ -1,9 +1,9 @@
-
-import ArmouryTable from "./ArmouryTable";
-import type { WeaponData } from "../../api/weapons";
-import WeaponAddModal from "./ArmouryWeaponAddModal";
 import { useWeapons } from "./useWeapons";
 import { useState } from "react";
+import type { WeaponData } from "../../api/weapons";
+import ArmouryTable from "./ArmouryTable";
+import WeaponAddModal from "./ArmouryWeaponAddModal";
+
 
 export function Armoury() {
 

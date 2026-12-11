@@ -13,6 +13,7 @@ function BeastiaryTable( { beasts } : BeastListProps) {
                 <tr>
                     <th>name</th>
                     <th>region</th>
+                    <th>dangerous</th>
                     <th>drawing</th>
                 </tr>
             </thead>

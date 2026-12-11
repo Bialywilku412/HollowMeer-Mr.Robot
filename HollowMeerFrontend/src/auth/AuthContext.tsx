@@ -3,10 +3,11 @@ import type { User } from "../types/User";
 import * as authApi from "../api/auth";
 
 type AuthContextValue = {
-  user: User | null;
-  login: (username: string, password: string) => Promise<void>;
-  register: (username: string, password: string) => Promise<void>;
-  logout: () => void;
+    user: User | null;
+    login: (username: string, password: string) => Promise<void>;
+    register: (username: string, password: string) => Promise<void>;
+    logout: () => void;
+    updateUser: (updatedUser: User) => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -29,10 +30,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("user");
     setUser(null);
   }
+  function updateUser(updatedUser: User) {
+    localStorage.setItem("user", JSON.stringify(updatedUser));
+    setUser(updatedUser);
+}
 
   return (
     <AuthContext.Provider
-      value={{ user, login, register: authApi.register, logout }}
+      value={{ user, login, register: authApi.register, logout, updateUser }}
     >
       {children}
     </AuthContext.Provider>

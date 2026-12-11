@@ -16,7 +16,7 @@ export function LoginPage() {
         event.preventDefault();
         try {
             await login(username, password);
-            navigate("/products");
+            navigate("/locations");
         } catch (err) {
             setError(errorMessage(err, "Could not log in."));
         }

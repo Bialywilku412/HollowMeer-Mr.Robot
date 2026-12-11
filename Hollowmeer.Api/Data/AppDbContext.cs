@@ -1,3 +1,4 @@
+
 using Hollowmeer.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -5,16 +6,50 @@ namespace Hollowmeer.Api.Data;
 
 public class AppDbContext : DbContext
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options) { }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        modelBuilder.Entity<Beast>().Navigation(b => b.Region).AutoInclude();
-        modelBuilder.Entity<Weapon>().Navigation(w => w.WeaponType).AutoInclude();
-        modelBuilder.Entity<Weapon>().Navigation(w => w.WeaponCondition).AutoInclude();
-        modelBuilder.Entity<User>().HasIndex(u => u.Username).IsUnique();
         modelBuilder.Entity<Beast>().HasIndex(b => new { b.Name, b.RegionId}).IsUnique();
+
+        // Beast relationships
+        modelBuilder.Entity<Beast>()
+            .Navigation(b => b.Region)
+            .AutoInclude();
+
+        // Weapon relationships
+        modelBuilder.Entity<Weapon>()
+            .Navigation(w => w.WeaponType)
+            .AutoInclude();
+
+        modelBuilder.Entity<Weapon>()
+            .Navigation(w => w.WeaponCondition)
+            .AutoInclude();
+
+        // Unique username
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.Username)
+            .IsUnique();
+
+        // Quest -> User (one host per quest)
+        modelBuilder.Entity<Quest>()
+            .HasOne(q => q.Host)
+            .WithMany(u => u.HostedQuests)
+            .HasForeignKey(q => q.HostId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Quest <-> Beast (many-to-many)
+        modelBuilder.Entity<Quest>()
+            .HasMany(q => q.Beasts)
+            .WithMany(b => b.Quests);
+
+        // User <-> Quest (many-to-many: users joining quests)
+        modelBuilder.Entity<User>()
+            .HasMany(u => u.JoinedQuests)
+            .WithMany(q => q.Participants)
+            .UsingEntity(join => join.ToTable("QuestParticipants"));
     }
 
     public DbSet<Beast> Beasts => Set<Beast>();

@@ -41,7 +41,13 @@ public class AuthService : IAuthService
         return new AuthResponseDto
         {
             Token = _tokens.CreateToken(user),
-            User = new UserDto { Id = user.Id, Username = user.Username, Role = user.Role }
+            User = new UserDto
+            {
+                Id = user.Id,
+                Username = user.Username,
+                Role = user.Role,
+                ProfilePictureUrl = user.ProfilePictureUrl
+            }
         };
     }
 }

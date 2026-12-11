@@ -13,4 +13,7 @@ public interface IQuestService
     Task<QuestDto?> UpdateAsync(int id, CreateQuestDto updateQuestDto);
 
     Task<bool> DeleteAsync(int id);
+    Task<QuestDto?> JoinAsync(int questId, int userId);
+
+    Task<QuestDto?> LeaveAsync(int questId, int userId);
 }

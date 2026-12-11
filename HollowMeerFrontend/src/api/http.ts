@@ -46,3 +46,11 @@ export async function apiFetch(
 export function errorMessage(err: unknown, fallback: string): string {
   return err instanceof Error ? err.message : fallback;
 }
+export function authHeaders(): HeadersInit {
+    const token = localStorage.getItem("token");
+
+    return {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+}

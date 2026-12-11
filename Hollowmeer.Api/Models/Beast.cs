@@ -10,4 +10,6 @@ public class Beast : IEntity
     public bool IsDangerous { get; set; }
     public string? ImageUrl { get; set; }
 
+    public ICollection<Quest> Quests { get; set; } = new List<Quest>();
+
 }

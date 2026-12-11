@@ -80,6 +80,7 @@ export function QuestDetailsPage() {
                 <p><strong>Host:</strong> {quest.host?.username ?? "Unknown"}</p>
                 <p><strong>Village:</strong> {quest.village}</p>
                 <p><strong>Description:</strong> {quest.description}</p>
+                <h2>Region</h2>
 
                 <h2>Beasts</h2>
 

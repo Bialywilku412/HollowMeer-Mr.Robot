@@ -128,6 +128,9 @@ namespace Hollowmeer.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ProfilePictureUrl")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -206,6 +209,21 @@ namespace Hollowmeer.Api.Migrations
                     b.ToTable("WeaponTypes");
                 });
 
+            modelBuilder.Entity("QuestUser", b =>
+                {
+                    b.Property<int>("JoinedQuestsId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ParticipantsId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("JoinedQuestsId", "ParticipantsId");
+
+                    b.HasIndex("ParticipantsId");
+
+                    b.ToTable("QuestParticipants", (string)null);
+                });
+
             modelBuilder.Entity("BeastQuest", b =>
                 {
                     b.HasOne("Hollowmeer.Api.Models.Beast", null)
@@ -260,6 +278,21 @@ namespace Hollowmeer.Api.Migrations
                     b.Navigation("WeaponCondition");
 
                     b.Navigation("WeaponType");
+                });
+
+            modelBuilder.Entity("QuestUser", b =>
+                {
+                    b.HasOne("Hollowmeer.Api.Models.Quest", null)
+                        .WithMany()
+                        .HasForeignKey("JoinedQuestsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Hollowmeer.Api.Models.User", null)
+                        .WithMany()
+                        .HasForeignKey("ParticipantsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Hollowmeer.Api.Models.Region", b =>

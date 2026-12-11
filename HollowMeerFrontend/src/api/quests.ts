@@ -2,7 +2,7 @@
 import type { Beast } from "../types/Beast";
 import type { Quest } from "../types/Quest";
 import type { User } from "../types/User";
-import { baseUrl, errorFromResponse } from "./http";
+import { baseUrl, errorFromResponse, authHeaders } from "./http";
 
 type QuestResponse = {
     id: number;
@@ -11,6 +11,7 @@ type QuestResponse = {
     description: string;
     village: string;
     beasts: Beast[];
+    participants: User[];
     departureDate: string;
     date: number;
     partySize: number;
@@ -28,6 +29,7 @@ export type QuestData = {
     date: number;
     partySize: number;
     reward: number;
+    isCancelled?: boolean;
 };
 
 function toRequestBody(data: QuestData) {
@@ -41,6 +43,7 @@ function toRequestBody(data: QuestData) {
         date: data.date,
         partySize: data.partySize,
         reward: data.reward,
+        isCancelled: data.isCancelled ?? false,
     };
 }
 
@@ -52,6 +55,7 @@ function toQuest(response: QuestResponse): Quest {
         description: response.description,
         village: response.village,
         beasts: response.beasts ?? [],
+        participants: response.participants ?? [],
         departureDate: response.departureDate,
         date: response.date,
         partySize: response.partySize,
@@ -61,7 +65,9 @@ function toQuest(response: QuestResponse): Quest {
 }
 
 export async function GetAll(): Promise<Quest[]> {
-    const response = await fetch(`${baseUrl}/api/quests`);
+    const response = await fetch(`${baseUrl}/api/quests`, {
+        headers: authHeaders(),
+    });
 
     if (!response.ok) {
         throw await errorFromResponse(response);
@@ -72,7 +78,9 @@ export async function GetAll(): Promise<Quest[]> {
 }
 
 export async function GetById(id: number): Promise<Quest> {
-    const response = await fetch(`${baseUrl}/api/quests/${id}`);
+    const response = await fetch(`${baseUrl}/api/quests/${id}`, {
+        headers: authHeaders(),
+    });
 
     if (!response.ok) {
         throw await errorFromResponse(response);
@@ -85,7 +93,7 @@ export async function GetById(id: number): Promise<Quest> {
 export async function create(data: QuestData): Promise<Quest> {
     const response = await fetch(`${baseUrl}/api/quests`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(),
         body: JSON.stringify(toRequestBody(data)),
     });
 
@@ -103,7 +111,7 @@ export async function update(
 ): Promise<Quest> {
     const response = await fetch(`${baseUrl}/api/quests/${id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(),
         body: JSON.stringify(toRequestBody(updated)),
     });
 
@@ -118,6 +126,29 @@ export async function update(
 export async function remove(id: number): Promise<void> {
     const response = await fetch(`${baseUrl}/api/quests/${id}`, {
         method: "DELETE",
+        headers: authHeaders(),
+    });
+
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+}
+
+export async function join(id: number): Promise<void> {
+    const response = await fetch(`${baseUrl}/api/quests/${id}/join`, {
+        method: "POST",
+        headers: authHeaders(),
+    });
+
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+}
+
+export async function leave(id: number): Promise<void> {
+    const response = await fetch(`${baseUrl}/api/quests/${id}/leave`, {
+        method: "DELETE",
+        headers: authHeaders(),
     });
 
     if (!response.ok) {

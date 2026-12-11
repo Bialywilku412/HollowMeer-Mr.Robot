@@ -27,10 +27,20 @@ public record UserDto
     public int Id { get; init; }
     public string Username { get; init; } = string.Empty;
     public string Role { get; init; } = string.Empty;
+    public string? ProfilePictureUrl { get; init; }
 }
 
 public record AuthResponseDto
 {
     public string Token { get; init; } = string.Empty;
     public UserDto User { get; init; } = null!;
+}
+public record UpdateUserDto
+{
+    [Required]
+    [StringLength(30, MinimumLength = 3)]
+    public string Username { get; init; } = string.Empty;
+
+    [Required]
+    public string Role { get; init; } = "member";
 }

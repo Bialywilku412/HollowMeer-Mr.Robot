@@ -43,6 +43,12 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Quest>()
             .HasMany(q => q.Beasts)
             .WithMany(b => b.Quests);
+
+        // User <-> Quest (many-to-many: users joining quests)
+        modelBuilder.Entity<User>()
+            .HasMany(u => u.JoinedQuests)
+            .WithMany(q => q.Participants)
+            .UsingEntity(join => join.ToTable("QuestParticipants"));
     }
 
     public DbSet<Beast> Beasts => Set<Beast>();

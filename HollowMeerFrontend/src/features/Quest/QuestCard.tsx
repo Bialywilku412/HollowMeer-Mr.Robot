@@ -45,7 +45,7 @@ const isQuartermaster =
                 ))}
             </p>
 
-            <p><strong>Departure:</strong> {quest.departureDate}</p>
+            <p><strong>Departure:</strong> {new Date(quest.departureDate).toLocaleDateString()}</p>
             <p><strong>Duration:</strong> {quest.date} days</p>
             <p><strong>Party size:</strong> {quest.partySize}</p>
             <p><strong>Reward:</strong> {quest.reward}</p>

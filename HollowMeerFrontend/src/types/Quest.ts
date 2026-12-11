@@ -10,6 +10,7 @@ export type Quest = {
     beasts: Beast[];
     departureDate: string;
     date: number;
+    participants: User[];
     partySize: number;
     reward: number
     isCanceled: boolean;

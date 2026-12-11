@@ -13,6 +13,7 @@ public record QuestDto
     public int PartySize { get; init; }
     public int Reward { get; init; }
     public bool IsCancelled { get; init; }
+    public List<UserDto> Participants { get; init; } = new();
 }
 
 public record CreateQuestDto

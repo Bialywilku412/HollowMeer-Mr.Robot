@@ -7,5 +7,11 @@ public class User : IEntity
     public string PasswordHash { get; set; } = string.Empty;
     public string Role { get; set; } = "member";
 
+    public string? ProfilePictureUrl { get; set; }
+
     public ICollection<Quest> HostedQuests { get; set; } = new List<Quest>();
+
+    public ICollection<Quest> JoinedQuests { get; set; } = new List<Quest>();
+
+
 }

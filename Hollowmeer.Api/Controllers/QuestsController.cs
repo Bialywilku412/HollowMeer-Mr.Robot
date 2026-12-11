@@ -2,6 +2,7 @@ using Hollowmeer.Api.Dtos;
 using Hollowmeer.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Hollowmeer.Api.Controllers;
 
@@ -42,6 +43,39 @@ public class QuestsController : ControllerBase
     {
         var deleted = await _questService.DeleteAsync(id);
         return deleted ? Ok(deleted) : NotFound();
+    }
+    [HttpPost("{id:int}/join")]
+public async Task<ActionResult<QuestDto>> Join(int id)
+    {
+        var userId = GetCurrentUserId();
+
+        if (userId == null)
+            return Unauthorized();
+
+        var quest = await _questService.JoinAsync(id, userId.Value);
+
+        return quest == null ? NotFound() : Ok(quest);
+    }
+
+    [HttpDelete("{id:int}/leave")]
+    public async Task<ActionResult<QuestDto>> Leave(int id)
+    {
+        var userId = GetCurrentUserId();
+
+        if (userId == null)
+            return Unauthorized();
+
+        var quest = await _questService.LeaveAsync(id, userId.Value);
+
+        return quest == null ? NotFound() : Ok(quest);
+    }
+
+    private int? GetCurrentUserId()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+            ?? User.FindFirstValue("sub");
+
+        return int.TryParse(userId, out var id) ? id : null;
     }
 
 }

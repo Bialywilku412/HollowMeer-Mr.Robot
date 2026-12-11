@@ -20,6 +20,8 @@ public class Quest : IEntity
 
     public int Date { get; set; }
 
+    public ICollection<User> Participants { get; set; } = new List<User>();
+
     public int PartySize { get; set; }
 
     public int Reward { get; set; }

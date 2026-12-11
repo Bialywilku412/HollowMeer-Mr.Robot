@@ -17,6 +17,8 @@ import {Locations} from "./pages/Locations"
 import { LoginPage } from "./auth/LoginPage";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { QuestDetailsPage } from "./features/Quest/QuestDetailPage";
+import ChangeProfilePage from "./pages/ChangeProfilePage";
+
 
 
 export default function App() {
@@ -46,6 +48,9 @@ export default function App() {
           <Route path="yard/YardBooking" element={<YardBooking />} />
           <Route path="yard/:id" element={<YardScheduleDayDetailPage />} />
           
+          <Route path="changeprofile"element={<ProtectedRoute> <ChangeProfilePage /></ProtectedRoute>
+  }
+/>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
     </Routes>

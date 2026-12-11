@@ -25,7 +25,8 @@ public class QuestService : IQuestService
     {
         var quests = await _quests.GetAllAsync(
             q => q.Host,
-            q => q.Beasts
+            q => q.Beasts,
+            q => q.Participants
         );
 
         return quests.Select(ToDto).ToList();
@@ -36,7 +37,8 @@ public class QuestService : IQuestService
         var quest = await _quests.GetByIdAsync(
             id,
             q => q.Host,
-            q => q.Beasts
+            q => q.Beasts,
+            q => q.Participants
         );
 
         return quest == null ? null : ToDto(quest);
@@ -140,6 +142,63 @@ public class QuestService : IQuestService
 
         return true;
     }
+    public async Task<QuestDto?> JoinAsync(int questId, int userId)
+    {
+        var quest = await _quests.GetByIdAsync(
+            questId,
+            q => q.Host,
+            q => q.Beasts,
+            q => q.Participants
+        );
+
+        if (quest == null)
+            return null;
+
+        if (quest.IsCancelled)
+            throw new InvalidOperationException("This quest has been cancelled.");
+
+        if (quest.Participants.Any(p => p.Id == userId))
+            throw new InvalidOperationException("You have already joined this quest.");
+
+        if (quest.Participants.Count >= quest.PartySize)
+            throw new InvalidOperationException("This quest is full.");
+
+        var user = await _users.GetByIdAsync(userId);
+
+        if (user == null)
+            throw new InvalidOperationException("User not found.");
+
+        quest.Participants.Add(user);
+
+        await _quests.SaveChangesAsync();
+
+        return ToDto(quest);
+    }
+
+    public async Task<QuestDto?> LeaveAsync(int questId, int userId)
+    {
+        var quest = await _quests.GetByIdAsync(
+            questId,
+            q => q.Host,
+            q => q.Beasts,
+            q => q.Participants
+        );
+
+        if (quest == null)
+            return null;
+
+        var participant = quest.Participants
+            .FirstOrDefault(p => p.Id == userId);
+
+        if (participant == null)
+            throw new InvalidOperationException("You have not joined this quest.");
+
+        quest.Participants.Remove(participant);
+
+        await _quests.SaveChangesAsync();
+
+        return ToDto(quest);
+    }
 
     private static QuestDto ToDto(Quest quest)
     {
@@ -155,7 +214,9 @@ public class QuestService : IQuestService
             Host = new UserDto
             {
                 Id = quest.Host.Id,
-                Username = quest.Host.Username
+                Username = quest.Host.Username,
+                Role = quest.Host.Role,
+                ProfilePictureUrl = quest.Host.ProfilePictureUrl
             },
 
             Description = quest.Description,
@@ -171,7 +232,15 @@ public class QuestService : IQuestService
             Date = quest.Date,
             PartySize = quest.PartySize,
             Reward = quest.Reward,
-            IsCancelled = quest.IsCancelled
+            IsCancelled = quest.IsCancelled,
+
+            Participants = quest.Participants?.Select(p => new UserDto
+            {
+                Id = p.Id,
+                Username = p.Username,
+                Role = p.Role,
+                ProfilePictureUrl = p.ProfilePictureUrl
+            }).ToList() ?? new List<UserDto>()
         };
     }
 }

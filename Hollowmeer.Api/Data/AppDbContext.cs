@@ -50,6 +50,14 @@ public class AppDbContext : DbContext
             .HasMany(u => u.JoinedQuests)
             .WithMany(q => q.Participants)
             .UsingEntity(join => join.ToTable("QuestParticipants"));
+        
+        modelBuilder.Entity<Loan>()
+            .Navigation(l => l.User)
+            .AutoInclude();
+        
+        modelBuilder.Entity<Loan>()
+            .Navigation(l => l.Weapon)
+            .AutoInclude();
     }
 
     public DbSet<Beast> Beasts => Set<Beast>();
@@ -59,4 +67,5 @@ public class AppDbContext : DbContext
     public DbSet<WeaponType> WeaponTypes => Set<WeaponType>();
     public DbSet<WeaponCondition> WeaponConditions => Set<WeaponCondition>();
     public DbSet<User> Users => Set<User>();
+    public DbSet<Loan> Loans => Set<Loan>();
 }

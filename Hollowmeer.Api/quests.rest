@@ -1,33 +1,109 @@
 @baseUrl = http://localhost:5259
+@username = quartermaster
+@password = quartermaster
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidW5pcXVlX25hbWUiOiJxdWFydGVybWFzdGVyIiwicm9sZSI6InF1YXJ0ZXJtYXN0ZXIiLCJleHAiOjE3OTcwMjA4MTh9.6BwszpvlvY78tnfh9LR5WPSIN2eVB0xu8HnCAUXFfug
+
+### Login
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
 
 ### Get all quests
 GET {{baseUrl}}/api/quests
+Authorization: Bearer {{login.response.body.$.token}}
+
 
 ### Get one beast
 GET {{baseUrl}}/api/quests/2
 
-### Create a beast
+### Create a quest
 POST {{baseUrl}}/api/quests
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
-  "name": "Quest 4",
-  "host": "Quest 4 host",
-  "description": "Naughty Diglet(really naughty)",
-  "date": 3
- 
+  "name": "The Forest's Curse",
+  "hostId": 1,
+  "description": "Investigate the strange disappearances near the forest.",
+  "village": "Hollowmere",
+  "beastIds": [1, 2],
+  "departureDate": "2027-01-15T09:00:00",
+  "date": 3,
+  "partySize": 4,
+  "reward": 250
 }
 
-### Delete a beast
-DELETE {{baseUrl}}/api/quests/4
-
-### Update a beast
-PUT {{baseUrl}}/api/quests/1
+### Update a quest
+PUT {{baseUrl}}/api/quests/{{questId}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
-  "name": "Quest 1(updated)",
-  "host": "Quest 1 host(updated)",
-  "description": "Naughty Diglet(really naughty)",
-  "date": 3
+  "name": "The Forest's Curse - Updated",
+  "hostId": 1,
+  "description": "Investigate the strange disappearances near the forest.",
+  "village": "Hollowmere",
+  "beastIds": [1, 2],
+  "departureDate": "2027-01-15T09:00:00",
+  "date": 3,
+  "partySize": 4,
+  "reward": 300
 }
+
+### Join a quest
+POST {{baseUrl}}/api/quests/1/join
+Authorization: Bearer {{token}}
+
+### Leave a quest
+DELETE {{baseUrl}}/api/quests/1/leave
+Authorization: Bearer {{token}}
+
+### Delete a quest
+DELETE {{baseUrl}}/api/quests/1
+Authorization: Bearer {{token}}
+### Get all users
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+
+### Get user by ID
+GET {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+
+
+### Get my profile
+GET {{baseUrl}}/api/users/me
+Authorization: Bearer {{token}}
+
+###
+
+### Update my username
+PUT {{baseUrl}}/api/users/me
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "username": "NewUsername"
+}
+
+###
+
+### Remove my profile picture
+DELETE {{baseUrl}}/api/users/me/profile-picture
+Authorization: Bearer {{token}}
+
+### Upload profile picture
+POST {{baseUrl}}/api/users/me/profile-picture
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=HollowmereBoundary
+
+--HollowmereBoundary
+Content-Disposition: form-data; name="file"; filename="profile.jpg"
+Content-Type: image/jpeg
+
+< ./profile.jpg
+--HollowmereBoundary--

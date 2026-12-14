@@ -16,6 +16,9 @@ import Archive from "./features/archive/ArchivePage";
 import {Locations} from "./pages/Locations"
 import { LoginPage } from "./auth/LoginPage";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
+import { QuestDetailsPage } from "./features/Quest/QuestDetailPage";
+import ChangeProfilePage from "./pages/ChangeProfilePage";
+
 
 
 export default function App() {
@@ -36,6 +39,7 @@ export default function App() {
           <Route path="beastiary" element={<BeastiaryPage />}/>
           <Route path="beastiary/:id" element={<BeastiaryDetailPage />} />
           <Route path="quests" element ={<QuestPage />} />
+           <Route path="/quests/:id" element={<QuestDetailsPage />} />
           <Route path="locations" element = {<Locations/>} />
           
           <Route path="yard" element={<YardPage />} />
@@ -44,6 +48,9 @@ export default function App() {
           <Route path="yard/YardBooking" element={<YardBooking />} />
           <Route path="yard/:id" element={<YardScheduleDayDetailPage />} />
           
+          <Route path="changeprofile"element={<ProtectedRoute> <ChangeProfilePage /></ProtectedRoute>
+  }
+/>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
     </Routes>

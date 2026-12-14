@@ -11,15 +11,63 @@ public static class SeedData
 
         var context = scope.ServiceProvider
             .GetRequiredService<AppDbContext>();
-
         if (!await context.Quests.AnyAsync())
         {
-            context.Quests.AddRange(
-                new Quest { Name = "Quest1", Host = "Host1", Description = "aaaaaaa", Date = 1 },
-                new Quest { Name = "Quest2", Host = "Host2", Description = "bbbbbbb", Date = 3 },
-                new Quest { Name = "Quest3", Host = "Host3", Description = "ccccccc", Date = 4 }
-            );
-        };
+            var host1 = await context.Users.FirstOrDefaultAsync(u => u.Username == "warrior");
+            var host2 = await context.Users.FirstOrDefaultAsync(u => u.Username == "warrior");
+            var host3 = await context.Users.FirstOrDefaultAsync(u => u.Username == "warrior");
+
+            var beasts = await context.Beasts.ToListAsync();
+
+            if (host1 != null && host2 != null && host3 != null)
+            {
+                context.Quests.AddRange(
+                    new Quest
+                    {
+                        Name = "The Hollowmere Hunt",
+                        Host = host1,
+                        Description = "Investigate strange creatures near the village.",
+                        Village = "Hollowmere",
+                        Beasts = beasts.Take(2).ToList(),
+                        DepartureDate = new DateTime(2026, 12, 15),
+                        Date = 3,
+                        PartySize = 4,
+                        Reward = 100,
+                        IsCancelled = false
+                    },
+
+                    new Quest
+                    {
+                        Name = "The Forgotten Forest",
+                        Host = host2,
+                        Description = "Explore the forest and identify the beasts threatening travellers.",
+                        Village = "Eldergrove",
+                        Beasts = beasts.Skip(2).Take(1).ToList(),
+                        DepartureDate = new DateTime(2026, 12, 18),
+                        Date = 2,
+                        PartySize = 3,
+                        Reward = 75,
+                        IsCancelled = false
+                    },
+
+                    new Quest
+                    {
+                        Name = "The Mountain Threat",
+                        Host = host3,
+                        Description = "Investigate reports of dangerous beasts in the mountains.",
+                        Village = "Stonehaven",
+                        Beasts = beasts.Take(3).ToList(),
+                        DepartureDate = new DateTime(2026, 12, 20),
+                        Date = 5,
+                        PartySize = 5,
+                        Reward = 200,
+                        IsCancelled = false
+                    }
+                );
+
+                await context.SaveChangesAsync();
+            }
+        }
 
         if (!await context.Users.AnyAsync())
         {

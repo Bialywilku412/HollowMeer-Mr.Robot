@@ -1,3 +1,4 @@
+
 import type { Beast } from "../types/Beast";
 import { apiFetch, baseUrl, errorFromResponse } from "./http";
 
@@ -16,7 +17,7 @@ export type BeastData = {
     description: string;
     isDangerous: boolean;
     imageUrl: string;
-}
+};
 
 function toBeast(raw: BeastResponse): Beast {
     return {
@@ -47,6 +48,7 @@ export async function getAll(search?: string): Promise<Beast[]> {
     if(!response.ok) {
         throw await errorFromResponse(response);
     }
+
     const raw: BeastResponse[] = await response.json();
     return raw.map(toBeast);
 }
@@ -56,6 +58,7 @@ export async function getById(id: number): Promise<Beast> {
     if(!response.ok) {
         throw await errorFromResponse(response);
     }
+
     const raw: BeastResponse = await response.json();
     return toBeast(raw);
 }
@@ -63,12 +66,14 @@ export async function getById(id: number): Promise<Beast> {
 export async function update(id: number, data: BeastData): Promise<Beast> {
     const response = await apiFetch(`${baseUrl}/api/beasts/${id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(),
         body: JSON.stringify(toRequestBody(data)),
     });
+
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
+
     const raw: BeastResponse = await response.json();
     return toBeast(raw);
 }
@@ -77,7 +82,8 @@ export async function remove(id: number): Promise<void> {
     const response = await apiFetch(`${baseUrl}/api/beasts/${id}`, {
         method: "DELETE"
     });
-    if(!response.ok) {
+
+    if (!response.ok) {
         throw await errorFromResponse(response);
     }
 }
@@ -85,10 +91,11 @@ export async function remove(id: number): Promise<void> {
 export async function create(data: BeastData) : Promise<Beast> {
     const response = await apiFetch(`${baseUrl}/api/beasts`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(),
         body: JSON.stringify(toRequestBody(data)),
     });
-    if(!response.ok) {
+
+    if (!response.ok) {
         throw await errorFromResponse(response);
     }
 

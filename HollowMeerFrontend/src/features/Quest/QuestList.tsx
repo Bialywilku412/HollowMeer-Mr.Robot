@@ -1,4 +1,4 @@
-import type { Quest } from "./Quest";
+import type { Quest } from "../../types/Quest";
 import { QuestCard } from "./QuestCard";
 
 type QuestListProps =

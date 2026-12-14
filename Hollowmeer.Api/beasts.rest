@@ -1,33 +1,50 @@
+
 @baseUrl = http://localhost:5259
+@username = quartermaster
+@password = quartermaster
+
+### Login
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
 
 ### Get all beasts
 GET {{baseUrl}}/api/beasts
+Authorization: Bearer {{login.response.body.$.token}}
 
 ### Get one beast
 GET {{baseUrl}}/api/beasts/4
+Authorization: Bearer {{login.response.body.$.token}}
 
 ### Create a beast
 POST {{baseUrl}}/api/beasts
+Authorization: Bearer {{login.response.body.$.token}}
 Content-Type: application/json
 
 {
   "name": "Diglet",
-  "region": "DigletLand",
-  "description": "Naughty Diglet(really naughty)",
+  "regionId": 1,
+  "description": "Naughty Diglet (really naughty)",
   "imageUrl": "DigletImage"
 }
 
 ### Delete a beast
 DELETE {{baseUrl}}/api/beasts/4
+Authorization: Bearer {{login.response.body.$.token}}
 
 ### Update a beast
 PUT {{baseUrl}}/api/beasts/1
+Authorization: Bearer {{login.response.body.$.token}}
 Content-Type: application/json
 
 {
   "name": "Diglet",
-  "region": "DigletLand",
-  "description": "Naughty Diglet(really naughty)",
+  "regionId": 1,
+  "description": "Naughty Diglet (really naughty)",
   "imageUrl": "DigletImage"
 }
-

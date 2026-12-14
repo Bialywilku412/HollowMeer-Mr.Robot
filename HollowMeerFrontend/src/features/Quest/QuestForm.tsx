@@ -1,84 +1,111 @@
-import { useState, type FormEvent } from "react";
-import type { Quest } from "./Quest";
-type QuestFormProps =
-{
+import type { Quest } from "../../types/Quest";
+import { useQuestForm } from "./useQuestForm";
+
+type QuestFormProps = {
     editingQuest: Quest | null;
-    onAdd: (name: string, host: string, description: string, date: string ) => void;
+    onAdd: (
+        name: string,
+        hostId: number,
+        description: string,
+        village: string,
+        beastIds: number[],
+        departureDate: string,
+        date: number,
+        partySize: number,
+        reward: number
+    ) => void;
     onUpdate: (quest: Quest) => void;
     onCancel: () => void;
+};
+
+export function QuestForm({
+    editingQuest,
+    onAdd,
+    onUpdate,
+    onCancel
+}: QuestFormProps) {
+    const {beasts, users, loadingBeasts, loadingUsers, beastError, userError,name, setName, hostId, setHostId, description, setDescription, village, setVillage, selectedBeastIds, handleBeastChange, departureDate, setDepartureDate, 
+      date, setDate, partySize, setPartySize, reward, setReward, isCanceled, setIsCanceled,
+        handleSubmit
+    } = useQuestForm({ editingQuest, onAdd, onUpdate });
+
+    return (
+        <form className="parchment" onSubmit={handleSubmit}>
+            <h2>{editingQuest ? "Edit Quest" : "Create Quest"}</h2>
+
+            <label htmlFor="name">Quest name</label>
+            <input id="name" type="text" value={name} onChange={event => setName(event.target.value)} required
+            />
+            <label htmlFor="hostId">Quest host</label>
+            {loadingUsers ? (
+                <p>Loading users...</p>
+            ) : userError ? (
+                <p>{userError}</p>
+            ) : (
+                <select id="hostId"  value={hostId} onChange={event => setHostId(Number(event.target.value))} required>
+                    <option value={0}>Select a host</option>
+                    {users.map(user => (
+                        <option key={user.id} value={user.id}>
+                            {user.username}
+                        </option>
+                    ))}
+                </select>
+            )}
+
+            <label htmlFor="description">Description</label>
+            <input  id="description" type="text" value={description} onChange={event => setDescription(event.target.value)} required
+            />
+            <label htmlFor="village">Village</label>
+            <input id="village" type="text" value={village} onChange={event => setVillage(event.target.value)} required
+            />
+
+            <label htmlFor="beasts">Beasts</label>
+
+            {loadingBeasts ? (
+                <p>Loading beasts...</p>
+            ) : beastError ? (
+                <p>{beastError}</p>
+            ) : (
+                <select id="beasts" multiple value={selectedBeastIds.map(String)} onChange={handleBeastChange}>
+                    {beasts.map(beast => (
+                        <option key={beast.id} value={beast.id}>
+                            {beast.name}
+                        </option>
+                    ))}
+                </select>
+            )}
+
+            <label htmlFor="departureDate">Departure date</label>
+            <input id="departureDate" type="date" value={departureDate} onChange={event => setDepartureDate(event.target.value)} required
+            />
+
+            <label htmlFor="date">Expected duration (days)</label>
+            <input id="date" type="number" min="1" value={date} onChange={event => setDate(Number(event.target.value))} required
+            />
+
+            <label htmlFor="partySize">Party size</label>
+            <input id="partySize" type="number"  min="1" value={partySize}  onChange={event => setPartySize(Number(event.target.value))}  required
+            />
+
+            <label htmlFor="reward">Reward</label>
+            <input id="reward" type="number" min="0" value={reward} onChange={event => setReward(Number(event.target.value))} required
+            />
+
+            {editingQuest && (
+                <label>
+                    <input type="checkbox" checked={isCanceled} onChange={event => setIsCanceled(event.target.checked) }/>Cancelled quest
+                </label>
+            )}
+
+            <div className="form-buttons">
+                <button type="submit">
+                    {editingQuest ? "Save Changes" : "Create Quest"}
+                </button>
+
+                <button type="button" onClick={onCancel}>
+                    Cancel
+                </button>
+            </div>
+        </form>
+    );
 }
-export function QuestForm({editingQuest, onAdd, onUpdate, onCancel }: QuestFormProps)
-    {
-        const [name, setName] = useState(editingQuest?.name ?? "");
-        const [host, setHost] = useState(editingQuest?.host ?? "");
-        const [description, setDescription] = useState(editingQuest?.description ?? "");
-        const [date, setDate] = useState(editingQuest?.date ?? "");
-        const [editingid, setEditingId] = useState<number | null>(null);
-    
-
-        function handleSubmit(event: FormEvent)
-        {
-            event.preventDefault();
-            if(name.trim() === "" || host.trim() === "" || description.trim() === "" || date.trim() === "" )
-                {
-                    return;
-                }
-            if(editingQuest)
-                {
-                    onUpdate({id: editingQuest.id ,name, host, description, date });
-                }
-            else
-                {
-                    onAdd(name, host, description, date);
-                }
-            setDate("");
-            setName("");
-            setDescription("");
-            setHost("");
-            
-        }
-
-
-        return (
-    <form onSubmit={handleSubmit}>
-      <h2>{editingQuest ? "Edit": "Add quest"}</h2>
-      <h3>Name</h3>
-      <input
-        type="text"
-        value={name}
-        placeholder="Name"
-        onChange={(event) => setName(event.target.value)}
-      />
-      <h3>Host</h3>
-      <input
-        type="text"
-        value={host}
-        placeholder="Host"
-        onChange={(event) => setHost(event.target.value)}
-      />
-      <h3>Description</h3> 
-      <input
-        type="text"
-        value={description}
-        placeholder="Description"
-        onChange={(event) => setDescription(event.target.value)}
-      />
-      <h3>Date</h3>
-      <input
-        type="number"
-        value={date}
-        placeholder="Date"
-        onChange={(event) => setDate(event.target.value)}
-      />
-      <br></br>
-      <button type="submit">{editingQuest ? "Save" : "Add"}</button>
-      {editingQuest && (
-        <button type="button" onClick={onCancel}>
-          Cancel
-        </button>
-      )}
-
-    </form>
-
-);
-    }

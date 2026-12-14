@@ -22,6 +22,7 @@ builder.Services.AddScoped<IWeaponConditionService, WeaponConditionService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ILoanService, LoanService>();
 
 
 builder.Services.AddControllers();

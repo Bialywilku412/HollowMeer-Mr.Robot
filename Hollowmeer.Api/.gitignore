@@ -6,9 +6,9 @@
 # dotenv files
 .env
 
-.db
--shm
--wal
+*.db
+*.db-shm
+*.db-wal
 
 # User-specific files
 *.rsuser

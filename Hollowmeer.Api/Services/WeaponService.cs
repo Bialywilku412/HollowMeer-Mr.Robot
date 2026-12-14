@@ -44,7 +44,7 @@ public class WeaponService : IWeaponService
             Name = dto.Name,
             WeaponType = weaponType,
             WeaponCondition = weaponCondition,
-            isDangerous = dto.isDangerous,
+            IsDangerous = dto.IsDangerous,
             Note = dto.Note
         };
 
@@ -64,7 +64,7 @@ public class WeaponService : IWeaponService
         weapon.Name = dto.Name;
         weapon.WeaponType = weaponType;
         weapon.WeaponCondition = weaponCondition;
-        weapon.isDangerous = dto.isDangerous;
+        weapon.IsDangerous = dto.IsDangerous;
         weapon.Note = dto.Note;
 
         await _weapons.SaveChangesAsync();

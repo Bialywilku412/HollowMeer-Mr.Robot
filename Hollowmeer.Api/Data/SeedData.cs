@@ -103,19 +103,19 @@ public static class SeedData
             var condition = await context.WeaponConditions.ToDictionaryAsync(c => c.Name);
 
             context.Weapons.AddRange(
-                new Weapon { Name = "Regret", WeaponType = type["Two-handed sword"], WeaponCondition = condition["Worn"], isDangerous = true, Note = "Heavy; trained members only." },
-                new Weapon { Name = "Shortsword I", WeaponType = type["Sword"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
-                new Weapon { Name = "Shortsword II", WeaponType = type["Sword"], WeaponCondition = condition["Worn"], isDangerous = false, Note = "Tip slightly bent." },
-                new Weapon { Name = "Crossbow I", WeaponType = type["Crossbow"], WeaponCondition = condition["Good"], isDangerous = true, Note = "String replaced in spring." },
-                new Weapon { Name = "Crossbow II", WeaponType = type["Crossbow"], WeaponCondition = condition["Damaged"], isDangerous = true, Note = "Trigger sometimes sticks." },
-                new Weapon { Name = "Round shield", WeaponType = type["Shield"], WeaponCondition = condition["Worn"], isDangerous = false, Note = "Dent on the left side." },
-                new Weapon { Name = "Tower shield", WeaponType = type["Shield"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
-                new Weapon { Name = "Rope (20 m)", WeaponType = type["Rope"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
-                new Weapon { Name = "Rope (10 m)", WeaponType = type["Rope"], WeaponCondition = condition["Worn"], isDangerous = false, Note = "Frayed at one end." },
-                new Weapon { Name = "Lantern I", WeaponType = type["Lantern"], WeaponCondition = condition["Damaged"], isDangerous = false, Note = "Leaks oil." },
-                new Weapon { Name = "Lantern II", WeaponType = type["Lantern"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
-                new Weapon { Name = "Lockpick set", WeaponType = type["Lockpick"], WeaponCondition = condition["Good"], isDangerous = false, Note = "One hook missing." },
-                new Weapon { Name = "Bear trap (800 lb)", WeaponType = type["Trap"], WeaponCondition = condition["Good"], isDangerous = true, Note = "Nobody has ever dared to set it." }
+                new Weapon { Name = "Regret", WeaponType = type["Two-handed sword"], WeaponCondition = condition["Worn"], IsDangerous = true, Note = "Heavy; trained members only." },
+                new Weapon { Name = "Shortsword I", WeaponType = type["Sword"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+                new Weapon { Name = "Shortsword II", WeaponType = type["Sword"], WeaponCondition = condition["Worn"], IsDangerous = false, Note = "Tip slightly bent." },
+                new Weapon { Name = "Crossbow I", WeaponType = type["Crossbow"], WeaponCondition = condition["Good"], IsDangerous = true, Note = "String replaced in spring." },
+                new Weapon { Name = "Crossbow II", WeaponType = type["Crossbow"], WeaponCondition = condition["Damaged"], IsDangerous = true, Note = "Trigger sometimes sticks." },
+                new Weapon { Name = "Round shield", WeaponType = type["Shield"], WeaponCondition = condition["Worn"], IsDangerous = false, Note = "Dent on the left side." },
+                new Weapon { Name = "Tower shield", WeaponType = type["Shield"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+                new Weapon { Name = "Rope (20 m)", WeaponType = type["Rope"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+                new Weapon { Name = "Rope (10 m)", WeaponType = type["Rope"], WeaponCondition = condition["Worn"], IsDangerous = false, Note = "Frayed at one end." },
+                new Weapon { Name = "Lantern I", WeaponType = type["Lantern"], WeaponCondition = condition["Damaged"], IsDangerous = false, Note = "Leaks oil." },
+                new Weapon { Name = "Lantern II", WeaponType = type["Lantern"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+                new Weapon { Name = "Lockpick set", WeaponType = type["Lockpick"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "One hook missing." },
+                new Weapon { Name = "Bear trap (800 lb)", WeaponType = type["Trap"], WeaponCondition = condition["Good"], IsDangerous = true, Note = "Nobody has ever dared to set it." }
             );
         }
         await context.SaveChangesAsync();

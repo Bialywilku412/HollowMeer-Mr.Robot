@@ -14,6 +14,7 @@ public record LoanDto
 }
 public record CreateLoanDto
 {
+    [Range(1, int.MaxValue)]
     public int WeaponId { get; init; }
 }
 
@@ -22,5 +23,6 @@ public record ReturnLoanDto
     [Required]
     [StringLength(500, MinimumLength = 3)]
     public string Note { get; init; } = string.Empty;
+    [Range(1, int.MaxValue)]
     public int WeaponConditionId { get; init; }
 }

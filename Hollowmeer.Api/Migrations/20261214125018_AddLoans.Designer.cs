@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Hollowmeer.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261214124759_AddLoansDataTypeDate")]
-    partial class AddLoansDataTypeDate
+    [Migration("20261214125018_AddLoans")]
+    partial class AddLoans
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

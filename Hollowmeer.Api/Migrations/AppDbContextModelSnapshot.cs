@@ -74,10 +74,10 @@ namespace Hollowmeer.Api.Migrations
                     b.Property<string>("Note")
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime?>("ReturnedDate")
+                    b.Property<DateOnly?>("ReturnedDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("StartDate")
+                    b.Property<DateOnly>("StartDate")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("UserId")

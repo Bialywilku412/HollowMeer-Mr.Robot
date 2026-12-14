@@ -7,8 +7,8 @@ public class Loan : IEntity
     public Weapon Weapon { get; set; } = null!;
     public int UserId { get; set; }
     public User User { get; set; } = null!;
-    public DateTime StartDate { get; set; }
-    public DateTime? ReturnedDate { get; set; }
+    public DateOnly StartDate { get; set; }
+    public DateOnly? ReturnedDate { get; set; }
     public string? Note { get; set; }
 
 }

@@ -11,7 +11,6 @@ export function useWeapon(id: number) {
         error,
         setData: setWeapon,
     } = useFetch(() => weaponsApi.getById(id), [id]);
-    const [showModal, setShowModal] = useState(false);
     const { saving, saveError, runSave } = useSave();
 
     function updateWeapon(data: WeaponData) {
@@ -34,8 +33,6 @@ export function useWeapon(id: number) {
     saving,
     saveError,
     updateWeapon,
-    deleteWeapon,
-    showModal,
-    setShowModal
+    deleteWeapon
   };
 }

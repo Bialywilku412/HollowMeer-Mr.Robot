@@ -1,13 +1,14 @@
 import type { Weapon } from "../types/Weapon";
 import { apiFetch, baseUrl, errorFromResponse } from "./http";
 
-type WeaponResponse = {
+export type WeaponResponse = {
     id: number;
     name: string;
     weaponType: { id: number; name: string };
     weaponCondition: { id: number; name: string };
     isDangerous: boolean;
-    note: string
+    isRetired: boolean;
+    note: string;
 }
 
 export type WeaponData = {
@@ -18,13 +19,14 @@ export type WeaponData = {
     note: string;
 }
 
-function toWeapon(raw: WeaponResponse): Weapon {
+export function toWeapon(raw: WeaponResponse): Weapon {
     return {
         id: raw.id,
         name: raw.name,
         weaponType: raw.weaponType,
         weaponCondition: raw.weaponCondition,
         isDangerous: raw.isDangerous,
+        isRetired: raw.isRetired,
         note: raw.note
     };
 }
@@ -92,6 +94,17 @@ export async function create(data: WeaponData) : Promise<Weapon> {
         throw await errorFromResponse(response);
     }
 
+    const raw: WeaponResponse = await response.json();
+    return toWeapon(raw);
+}
+
+export async function retire(id: number): Promise<Weapon> {
+    const response = await apiFetch(`${baseUrl}/api/weapons/${id}/retire`, {
+        method: "POST" 
+    });
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
     const raw: WeaponResponse = await response.json();
     return toWeapon(raw);
 }

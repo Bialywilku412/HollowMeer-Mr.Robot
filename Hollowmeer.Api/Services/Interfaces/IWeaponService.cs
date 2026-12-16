@@ -9,4 +9,5 @@ public interface IWeaponService
     Task<WeaponDto> CreateAsync(CreateWeaponDto dto);
     Task<bool> DeleteAsync(int id);
     Task<WeaponDto?> UpdateAsync(int id, UpdateWeaponDto dto);
+    Task<WeaponDto> RetireAsync(int id);
 }

@@ -8,7 +8,8 @@ public record WeaponDto
     public string Name { get; init; } = string.Empty;
     public WeaponTypeDto WeaponType { get; init; } = null!;
     public WeaponConditionDto WeaponCondition { get; init; } = null!;
-    public bool isDangerous { get; init; }
+    public bool IsDangerous { get; init; }
+    public bool IsRetired { get; init; }
     public string Note { get; init; } = string.Empty;
 }
 
@@ -22,7 +23,7 @@ public record CreateWeaponDto
     [Required]
     public int WeaponConditionId { get; init; }
     [Required]
-    public bool isDangerous { get; init; }
+    public bool IsDangerous { get; init; }
     public string Note { get; init; } = string.Empty;
 }
 
@@ -36,6 +37,6 @@ public record UpdateWeaponDto
     [Required]
     public int WeaponConditionId { get; init; }
     [Required]
-    public bool isDangerous { get; init; }
+    public bool IsDangerous { get; init; }
     public string Note { get; init; } = string.Empty;
 }

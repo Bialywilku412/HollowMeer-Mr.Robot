@@ -1,12 +1,14 @@
 import { useWeapons } from "./useWeapons";
 import { useState } from "react";
+import { useAuth } from "../../auth/AuthContext";
 import type { WeaponData } from "../../api/weapons";
 import ArmouryTable from "./ArmouryTable";
 import WeaponAddModal from "./ArmouryWeaponAddModal";
 
 
 export function Armoury() {
-
+        
+    const { user } = useAuth();
     const {
         weapons,
         loading,
@@ -48,7 +50,9 @@ export function Armoury() {
                     onChange={(e) => setSearch(e.target.value)}
                 />
                 {saveError && <p className="form-error">{saveError}</p>}
-                <button className="btn" onClick={() => setShowModal(true)}>Add new weapon</button>
+                {user?.role === "quartermaster" && (
+                    <button className="btn" onClick={() => setShowModal(true)}>Add new weapon</button>
+                )}
                 <ArmouryTable
                     weapons={weapons ?? []}
                 /> 

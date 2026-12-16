@@ -29,6 +29,7 @@ public class WeaponsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "quartermaster")]
     public async Task<ActionResult<WeaponDto>> Create(CreateWeaponDto dto)
     {
         var created = await _weapons.CreateAsync(dto);
@@ -36,6 +37,7 @@ public class WeaponsController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "quartermaster")]
     public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _weapons.DeleteAsync(id);
@@ -49,4 +51,9 @@ public class WeaponsController : ControllerBase
         var updated = await _weapons.UpdateAsync(id, dto);
         return updated is null ? NotFound() : Ok(updated);
     }
+
+    [HttpPost("{id:int}/retire")]
+    [Authorize(Roles = "quartermaster")]
+    public async Task<ActionResult<WeaponDto>> Retire(int id)
+        => Ok(await _weapons.RetireAsync(id));
 }

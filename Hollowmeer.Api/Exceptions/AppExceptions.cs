@@ -20,6 +20,18 @@ public class UnauthorizedException : AppException
     public UnauthorizedException(string message) : base(message) { }
 }
 
+public class ForbiddenException : AppException
+{
+    public override int StatusCode => StatusCodes.Status403Forbidden;
+    public ForbiddenException(string message) : base(message) { }
+}
+
+public class NotFoundException : AppException
+{
+    public override int StatusCode => StatusCodes.Status404NotFound;
+    public NotFoundException(string message) : base(message) { }
+}
+
 public class ConflictException : AppException
 {
     public override int StatusCode => StatusCodes.Status409Conflict;

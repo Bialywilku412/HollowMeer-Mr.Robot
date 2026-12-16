@@ -151,21 +151,126 @@ public static class SeedData
             var condition = await context.WeaponConditions.ToDictionaryAsync(c => c.Name);
 
             context.Weapons.AddRange(
-                new Weapon { Name = "Regret", WeaponType = type["Two-handed sword"], WeaponCondition = condition["Worn"], isDangerous = true, Note = "Heavy; trained members only." },
-                new Weapon { Name = "Shortsword I", WeaponType = type["Sword"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
-                new Weapon { Name = "Shortsword II", WeaponType = type["Sword"], WeaponCondition = condition["Worn"], isDangerous = false, Note = "Tip slightly bent." },
-                new Weapon { Name = "Crossbow I", WeaponType = type["Crossbow"], WeaponCondition = condition["Good"], isDangerous = true, Note = "String replaced in spring." },
-                new Weapon { Name = "Crossbow II", WeaponType = type["Crossbow"], WeaponCondition = condition["Damaged"], isDangerous = true, Note = "Trigger sometimes sticks." },
-                new Weapon { Name = "Round shield", WeaponType = type["Shield"], WeaponCondition = condition["Worn"], isDangerous = false, Note = "Dent on the left side." },
-                new Weapon { Name = "Tower shield", WeaponType = type["Shield"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
-                new Weapon { Name = "Rope (20 m)", WeaponType = type["Rope"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
-                new Weapon { Name = "Rope (10 m)", WeaponType = type["Rope"], WeaponCondition = condition["Worn"], isDangerous = false, Note = "Frayed at one end." },
-                new Weapon { Name = "Lantern I", WeaponType = type["Lantern"], WeaponCondition = condition["Damaged"], isDangerous = false, Note = "Leaks oil." },
-                new Weapon { Name = "Lantern II", WeaponType = type["Lantern"], WeaponCondition = condition["Good"], isDangerous = false, Note = "" },
-                new Weapon { Name = "Lockpick set", WeaponType = type["Lockpick"], WeaponCondition = condition["Good"], isDangerous = false, Note = "One hook missing." },
-                new Weapon { Name = "Bear trap (800 lb)", WeaponType = type["Trap"], WeaponCondition = condition["Good"], isDangerous = true, Note = "Nobody has ever dared to set it." }
+                new Weapon { Name = "Regret", WeaponType = type["Two-handed sword"], WeaponCondition = condition["Worn"], IsDangerous = true, Note = "Heavy; trained members only." },
+                new Weapon { Name = "Shortsword I", WeaponType = type["Sword"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+                new Weapon { Name = "Shortsword II", WeaponType = type["Sword"], WeaponCondition = condition["Worn"], IsDangerous = false, Note = "Tip slightly bent." },
+                new Weapon { Name = "Crossbow I", WeaponType = type["Crossbow"], WeaponCondition = condition["Good"], IsDangerous = true, Note = "String replaced in spring." },
+                new Weapon { Name = "Crossbow II", WeaponType = type["Crossbow"], WeaponCondition = condition["Damaged"], IsDangerous = true, Note = "Trigger sometimes sticks." },
+                new Weapon { Name = "Round shield", WeaponType = type["Shield"], WeaponCondition = condition["Worn"], IsDangerous = false, Note = "Dent on the left side." },
+                new Weapon { Name = "Tower shield", WeaponType = type["Shield"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+                new Weapon { Name = "Rope (20 m)", WeaponType = type["Rope"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+                new Weapon { Name = "Rope (10 m)", WeaponType = type["Rope"], WeaponCondition = condition["Worn"], IsDangerous = false, Note = "Frayed at one end." },
+                new Weapon { Name = "Lantern I", WeaponType = type["Lantern"], WeaponCondition = condition["Damaged"], IsDangerous = false, Note = "Leaks oil." },
+                new Weapon { Name = "Lantern II", WeaponType = type["Lantern"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+                new Weapon { Name = "Lockpick set", WeaponType = type["Lockpick"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "One hook missing." },
+                new Weapon { Name = "Bear trap (800 lb)", WeaponType = type["Trap"], WeaponCondition = condition["Good"], IsDangerous = true, Note = "Nobody has ever dared to set it." }
             );
         }
+        await context.SaveChangesAsync();
+        await SeedArmouryAsync(context);
+    }
+     private static async Task SeedArmouryAsync(AppDbContext context)
+    {
+        var extraUsers = new (string Username, bool IsTrained)[]
+        {
+            ("ranger", true),
+            ("knight", true),
+            ("cleric", true),
+            ("squire", false),
+            ("rogue", false),
+            ("bard", false),
+            ("the_wandering_swordsman_of_the_northern_range", true)
+        };
+
+        foreach (var (username, isTrained) in extraUsers)
+        {
+            if (!await context.Users.AnyAsync(u => u.Username == username))
+            {
+                context.Users.Add(new User
+                {
+                    Username = username,
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(username),
+                    IsTrained = isTrained
+                });
+            }
+        }
+        await context.SaveChangesAsync();
+
+        var type = await context.WeaponTypes.ToDictionaryAsync(t => t.Name);
+        var condition = await context.WeaponConditions.ToDictionaryAsync(c => c.Name);
+
+        var extraWeapons = new List<Weapon>
+        {
+            new() { Name = "Shortsword III", WeaponType = type["Sword"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+            new() { Name = "Longsword", WeaponType = type["Sword"], WeaponCondition = condition["Worn"], IsDangerous = false, Note = "Grip rewrapped last winter." },
+            new() { Name = "Claymore", WeaponType = type["Two-handed sword"], WeaponCondition = condition["Good"], IsDangerous = true, Note = "Second only to Regret." },
+            new() { Name = "Crossbow III", WeaponType = type["Crossbow"], WeaponCondition = condition["Worn"], IsDangerous = true, Note = "" },
+            new() { Name = "Kite shield", WeaponType = type["Shield"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+            new() { Name = "Rope (5 m)", WeaponType = type["Rope"], WeaponCondition = condition["Damaged"], IsDangerous = false, Note = "Short, but holds." },
+            new() { Name = "Lantern III", WeaponType = type["Lantern"], WeaponCondition = condition["Good"], IsDangerous = false, Note = "" },
+            new() { Name = "Lockpick set II", WeaponType = type["Lockpick"], WeaponCondition = condition["Worn"], IsDangerous = false, Note = "" },
+            new() { Name = "Old buckler", WeaponType = type["Shield"], WeaponCondition = condition["Damaged"], IsDangerous = false, IsRetired = true, Note = "Retired: strap torn, wood split." },
+            new() { Name = "Cracked crossbow", WeaponType = type["Crossbow"], WeaponCondition = condition["Damaged"], IsDangerous = true, IsRetired = true, Note = "Retired: stock cracked during a drill." }
+        };
+
+        foreach (var weapon in extraWeapons)
+        {
+            if (!await context.Weapons.AnyAsync(w => w.Name == weapon.Name))
+                context.Weapons.Add(weapon);
+        }
+        await context.SaveChangesAsync();
+
+        if (await context.Loans.AnyAsync())
+            return;
+
+        var users = await context.Users.ToDictionaryAsync(u => u.Username);
+        var weapons = await context.Weapons.ToDictionaryAsync(w => w.Name);
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        const string wanderer = "the_wandering_swordsman_of_the_northern_range";
+
+        Loan Open(string user, string weapon, int startedDaysAgo) => new()
+        {
+            UserId = users[user].Id,
+            WeaponId = weapons[weapon].Id,
+            StartDate = today.AddDays(-startedDaysAgo)
+        };
+
+        Loan Returned(string user, string weapon, int startedDaysAgo, int returnedDaysAgo, string note) => new()
+        {
+            UserId = users[user].Id,
+            WeaponId = weapons[weapon].Id,
+            StartDate = today.AddDays(-startedDaysAgo),
+            ReturnedDate = today.AddDays(-returnedDaysAgo),
+            Note = note
+        };
+
+        context.Loans.AddRange(
+            Open("ranger", "Claymore", 2),
+            Open("knight", "Crossbow I", 1),
+            Open("bard", "Lantern II", 5),
+            Open("cleric", "Kite shield", 13),
+            Open("squire", "Rope (20 m)", 30),
+            Open(wanderer, "Longsword", 20),
+
+            Returned("warrior", "Shortsword II", 40, 33, "Tip still slightly bent, otherwise fine."),
+            Returned("warrior", "Round shield", 25, 20, "The dent on the left side got a bit deeper."),
+            Returned("bard", "Lockpick set", 60, 55, "One hook still missing."),
+            Returned("bard", "Lantern I", 15, 10, "Leaks oil; carry it upright."),
+            Returned("ranger", "Regret", 50, 45, "Heavy as ever. The edge needs attention."),
+            Returned("ranger", "Rope (10 m)", 35, 30, "The frayed end is getting worse."),
+            Returned("knight", "Bear trap (800 lb)", 90, 85, "Still never set. Nobody dared."),
+            Returned("knight", "Tower shield", 20, 8, "Fine."),
+            Returned("rogue", "Lockpick set II", 120, 90, "Returned late; two picks bent."),
+            Returned("rogue", "Shortsword III", 80, 60, "Returned late after the marsh quest."),
+            Returned("rogue", "Lantern III", 40, 20, "Returned late; the glass is cracked."),
+            Returned("cleric", "Crossbow II", 200, 180, "Returned late. The trigger sticks more often now."),
+            Returned("cleric", "Crossbow III", 100, 80, "Returned late; string frayed."),
+            Returned("cleric", "Claymore", 500, 470, "Returned very late, more than a year ago."),
+            Returned("squire", "Rope (5 m)", 70, 65, "Short but strong."),
+            Returned("quartermaster", "Old buckler", 150, 140, "Strap torn and wood split. Not safe anymore."),
+            Returned("knight", "Cracked crossbow", 300, 290, "Stock cracked during the sword-and-crossbow drill. Must be retired."),
+            Returned(wanderer, "Shortsword I", 45, 40, "Took it all the way to the northern range and back. Blade is fine, scabbard is scratched, the leather on the grip is starting to wear and someone carved a small wolf into the pommel. Not me.")
+        );
         await context.SaveChangesAsync();
     }
 }

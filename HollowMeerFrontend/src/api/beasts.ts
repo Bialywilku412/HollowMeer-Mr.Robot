@@ -1,6 +1,5 @@
-
 import type { Beast } from "../types/Beast";
-import { apiFetch, baseUrl, errorFromResponse } from "./http";
+import { apiFetch, baseUrl, errorFromResponse, authHeaders } from "./http";
 
 type BeastResponse = {
     id: number;

@@ -3,7 +3,6 @@ import type { SubmitEvent } from "react";
 import { useNavigate, Link } from "react-router";
 import { useAuth } from "./AuthContext";
 import { errorMessage } from "../api/http";
-import { RegisterPage } from "./RegisterPage";
 
 export function LoginPage() {
   const { login } = useAuth();

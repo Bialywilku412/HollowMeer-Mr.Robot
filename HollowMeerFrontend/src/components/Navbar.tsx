@@ -51,6 +51,12 @@ function Navbar() {
                     <li><NavLink className='btn' to="/yard">The Yard</NavLink></li>
                     <li><NavLink className='btn' to="/about">About us</NavLink></li>
                     <li><NavLink className='btn' to="/members">Members</NavLink></li>
+                    {user && (
+                        <li><NavLink className='btn' to="/armoury/loans">My loans</NavLink></li>
+                    )}
+                    {user?.role === "quartermaster" && (
+                        <li><NavLink className='btn' to="/armoury/late">Late loans</NavLink></li>
+                    )}
                 </ul>
             </nav>
 

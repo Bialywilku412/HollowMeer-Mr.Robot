@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router";
+import { Routes, Route, Outlet } from "react-router";
 import { RegisterPage } from "./auth/RegisterPage";
 import Armoury from "./features/armoury/ArmouryPage";
 import ArmouryWeaponDetailPage from "./features/armoury/ArmouryWeaponDetailPage";
@@ -18,6 +18,8 @@ import { LoginPage } from "./auth/LoginPage";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { QuestDetailsPage } from "./features/Quest/QuestDetailPage";
 import ChangeProfilePage from "./pages/ChangeProfilePage";
+import MyLoansPage from "./features/loan/MyLoansPage";
+import LateLoansPage from "./features/loan/LateLoansPage";
 
 
 
@@ -29,17 +31,16 @@ export default function App() {
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
 
-          <Route path="armoury"
-          element={
-            <ProtectedRoute>
-              <Armoury />
-            </ProtectedRoute>} />
+          <Route element={<ProtectedRoute><Outlet /></ProtectedRoute>}>
+          <Route path="armoury" element={<Armoury />} />
+          <Route path="armoury/loans" element={<MyLoansPage />}/>
+          <Route path="armoury/late" element={<LateLoansPage />}/>
           <Route path="archive" element={<Archive />} />
           <Route path="armoury/:id" element={<ArmouryWeaponDetailPage />} />
           <Route path="beastiary" element={<BeastiaryPage />}/>
           <Route path="beastiary/:id" element={<BeastiaryDetailPage />} />
           <Route path="quests" element ={<QuestPage />} />
-           <Route path="/quests/:id" element={<QuestDetailsPage />} />
+          <Route path="/quests/:id" element={<QuestDetailsPage />} />
           <Route path="locations" element = {<Locations/>} />
           
           <Route path="yard" element={<YardPage />} />
@@ -48,9 +49,9 @@ export default function App() {
           <Route path="yard/YardBooking" element={<YardBooking />} />
           <Route path="yard/:id" element={<YardScheduleDayDetailPage />} />
           
-          <Route path="changeprofile"element={<ProtectedRoute> <ChangeProfilePage /></ProtectedRoute>
-  }
-/>
+          <Route path="changeprofile"element={<ChangeProfilePage />} />
+        </Route>
+
           <Route path="*" element={<NotFoundPage />} />
         </Route>
     </Routes>

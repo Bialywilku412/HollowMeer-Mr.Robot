@@ -10,12 +10,14 @@ public class WeaponService : IWeaponService
     private readonly IRepository<Weapon> _weapons;
     private readonly IRepository<WeaponType> _weaponTypes;
     private readonly IRepository<WeaponCondition> _weaponConditions;
+    private readonly IRepository<Loan> _loans;
 
-    public WeaponService(IRepository<Weapon> weapons, IRepository<WeaponType> weaponTypes, IRepository<WeaponCondition> weaponConditions)
+    public WeaponService(IRepository<Weapon> weapons, IRepository<WeaponType> weaponTypes, IRepository<WeaponCondition> weaponConditions, IRepository<Loan> loans)
     {
         _weapons = weapons;
         _weaponTypes = weaponTypes;
         _weaponConditions = weaponConditions;
+        _loans = loans;
     }
 
     public async Task<List<WeaponDto>> GetAllAsync(string? search = null)
@@ -44,7 +46,7 @@ public class WeaponService : IWeaponService
             Name = dto.Name,
             WeaponType = weaponType,
             WeaponCondition = weaponCondition,
-            isDangerous = dto.isDangerous,
+            IsDangerous = dto.IsDangerous,
             Note = dto.Note
         };
 
@@ -64,7 +66,7 @@ public class WeaponService : IWeaponService
         weapon.Name = dto.Name;
         weapon.WeaponType = weaponType;
         weapon.WeaponCondition = weaponCondition;
-        weapon.isDangerous = dto.isDangerous;
+        weapon.IsDangerous = dto.IsDangerous;
         weapon.Note = dto.Note;
 
         await _weapons.SaveChangesAsync();
@@ -80,6 +82,23 @@ public class WeaponService : IWeaponService
         await _weapons.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<WeaponDto> RetireAsync(int id)
+    {
+        var weapon = await _weapons.GetByIdAsync(id)
+            ?? throw new NotFoundException($"Weapon {id} not found.");
+
+        if (weapon.IsRetired)
+            throw new ConflictException("This weapon is already retired.");
+
+        var onLoan = (await _loans.FindAsync(l => l.WeaponId == id && l.ReturnedDate == null)).Any();
+        if (onLoan)
+            throw new ConflictException("This weapon is on loan. It must be returned before it can be retired.");
+
+        weapon.IsRetired = true;
+        await _weapons.SaveChangesAsync();
+        return WeaponMapper.ToDto(weapon);
     }
 
     private async Task<WeaponType> GetRequiredWeaponTypeAsync(int weaponTypeId)

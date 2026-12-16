@@ -18,7 +18,8 @@ function ArmouryWeaponDetailPage()
             error,
             saveError,
             updateWeapon,
-            deleteWeapon
+            deleteWeapon,
+            retireWeapon
         } = useWeapon(Number(id));
     const {
         loans,
@@ -79,6 +80,9 @@ function ArmouryWeaponDetailPage()
                     <Link className="btn" to="/armoury">Back to weapons</Link>
                     {user?.role === "quartermaster" && (
                         <button className="btn btn--danger" onClick={handleDelete}>delete</button>
+                    )}
+                    {user?.role === "quartermaster" && (
+                        <button className="btn btn--danger" onClick={retireWeapon} disabled={weapon.isRetired || openLoan !== null}>Retire</button>
                     )}
                     {user?.role === "quartermaster" && (
                         <button className="btn" onClick={() => setShowModal(true)}>Edit</button>

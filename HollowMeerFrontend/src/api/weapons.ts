@@ -97,3 +97,14 @@ export async function create(data: WeaponData) : Promise<Weapon> {
     const raw: WeaponResponse = await response.json();
     return toWeapon(raw);
 }
+
+export async function retire(id: number): Promise<Weapon> {
+    const response = await apiFetch(`${baseUrl}/api/weapons/${id}/retire`, {
+        method: "POST" 
+    });
+    if (!response.ok) {
+        throw await errorFromResponse(response);
+    }
+    const raw: WeaponResponse = await response.json();
+    return toWeapon(raw);
+}

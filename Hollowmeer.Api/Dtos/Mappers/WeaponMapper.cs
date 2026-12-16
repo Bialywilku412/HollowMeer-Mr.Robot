@@ -19,6 +19,7 @@ public static class WeaponMapper
             Name = weapon.WeaponCondition.Name
         },
         IsDangerous = weapon.IsDangerous,
+        IsRetired = weapon.IsRetired,
         Note = weapon.Note
     };
 }

@@ -9,6 +9,7 @@ public record WeaponDto
     public WeaponTypeDto WeaponType { get; init; } = null!;
     public WeaponConditionDto WeaponCondition { get; init; } = null!;
     public bool IsDangerous { get; init; }
+    public bool IsRetired { get; init; }
     public string Note { get; init; } = string.Empty;
 }
 

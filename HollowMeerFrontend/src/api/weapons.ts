@@ -8,6 +8,7 @@ export type WeaponResponse = {
     weaponCondition: { id: number; name: string };
     isDangerous: boolean;
     isRetired: boolean;
+    isOnLoan: boolean;
     note: string;
 }
 
@@ -19,6 +20,12 @@ export type WeaponData = {
     note: string;
 }
 
+export type WeaponFilter = {
+    search?: string;
+    status?: "" | "available" | "onloan" | "retired";
+    dangerous?: boolean;
+};
+
 export function toWeapon(raw: WeaponResponse): Weapon {
     return {
         id: raw.id,
@@ -27,6 +34,7 @@ export function toWeapon(raw: WeaponResponse): Weapon {
         weaponCondition: raw.weaponCondition,
         isDangerous: raw.isDangerous,
         isRetired: raw.isRetired,
+        isOnLoan: raw.isOnLoan,
         note: raw.note
     };
 }
@@ -41,12 +49,15 @@ function toRequestBody(data: WeaponData) {
     }
 }
 
-export async function getAll(search?: string): Promise<Weapon[]> {
-    const url = search
-        ? `${baseUrl}/api/weapons?search=${encodeURIComponent(search)}`
-        : `${baseUrl}/api/weapons`;
-    const response = await apiFetch(url);
-    if(!response.ok) {
+export async function getAll(filter: WeaponFilter = {}): Promise<Weapon[]> {
+    const params = new URLSearchParams();
+    if (filter.search) params.set("search", filter.search);
+    if (filter.status) params.set("status", filter.status);
+    if (filter.dangerous) params.set("dangerous", "true");
+    const query = params.toString();
+
+    const response = await apiFetch(`${baseUrl}/api/weapons${query ? `?${query}` : ""}`);
+    if (!response.ok) {
         throw await errorFromResponse(response);
     }
     const raw: WeaponResponse[] = await response.json();

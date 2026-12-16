@@ -2,6 +2,29 @@
     transition: background 0.2s ease;
 }
 
+.armoury-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.armoury-filters select,
+.armoury-filters input[type="search"] {
+    width: auto;
+    min-height: 0;
+    padding: 0.4rem 0.6rem;
+}
+
+.armoury-filters label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: auto;
+    margin: 0;
+}
+
 .armoury .row td {
   cursor: pointer;
 }

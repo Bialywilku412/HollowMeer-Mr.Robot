@@ -8,5 +8,6 @@ export type Weapon = {
     weaponCondition: WeaponCondition,
     isDangerous: boolean,
     isRetired: boolean,
+    isOnLoan: boolean,
     note: string
 }

@@ -5,7 +5,7 @@ type ArmouryRowProps = {
     data: Weapon
 }
 
-function ArmouryRow({data: { id, name, weaponType, weaponCondition, isDangerous }}: ArmouryRowProps)
+function ArmouryRow({data: { id, name, weaponType, weaponCondition, isDangerous, isRetired, isOnLoan }}: ArmouryRowProps)
 {
     const navigate = useNavigate();
 
@@ -21,6 +21,7 @@ function ArmouryRow({data: { id, name, weaponType, weaponCondition, isDangerous 
             <td className="dangerous" data-dangerous={isDangerous}>
                 {isDangerous ? "yes" : "no"}
             </td>
+            <td>{isRetired ? "Retired" : isOnLoan ? "On loan" : "Available"}</td>
         </tr>
     )
 }

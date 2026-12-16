@@ -4,7 +4,7 @@ namespace Hollowmeer.Api.Services;
 
 public interface IWeaponService
 {
-    Task<List<WeaponDto>> GetAllAsync(string? search = null);
+    Task<List<WeaponDto>> GetAllAsync(string? search = null, string? status = null, bool? dangerous = null);
     Task<WeaponDto?> GetByIdAsync(int id);
     Task<WeaponDto> CreateAsync(CreateWeaponDto dto);
     Task<bool> DeleteAsync(int id);

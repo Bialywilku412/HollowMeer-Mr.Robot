@@ -18,8 +18,11 @@ public class WeaponsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<WeaponDto>>> GetAll()
-        => Ok(await _weapons.GetAllAsync());
+    public async Task<ActionResult<List<WeaponDto>>> GetAll(
+        [FromQuery] string? search,
+        [FromQuery] string? status,
+        [FromQuery] bool? dangerous)
+        => Ok(await _weapons.GetAllAsync(search, status, dangerous));
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<WeaponDto>> GetById(int id)

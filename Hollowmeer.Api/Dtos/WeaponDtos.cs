@@ -10,6 +10,7 @@ public record WeaponDto
     public WeaponConditionDto WeaponCondition { get; init; } = null!;
     public bool IsDangerous { get; init; }
     public bool IsRetired { get; init; }
+    public bool IsOnLoan { get; init; }
     public string Note { get; init; } = string.Empty;
 }
 

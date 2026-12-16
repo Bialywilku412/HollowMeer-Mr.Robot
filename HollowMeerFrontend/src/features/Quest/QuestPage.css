@@ -16,7 +16,7 @@
 
 
 /* QUEST FORM LABELS */
-.parchment label {
+.parchment quest-label {
     display: block;
     width: 100%;
     margin: 12px 0 5px;
@@ -55,7 +55,7 @@
 }
 
 /* BEAST MULTI-SELECT */
-.parchment select {
+.parchment quest-select {
     display: block;
     width: 100% !important;
     box-sizing: border-box;

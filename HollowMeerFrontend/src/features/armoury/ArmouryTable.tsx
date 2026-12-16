@@ -15,6 +15,7 @@ function ArmouryTable({ weapons }: WeaponListProps) {
                     <th>type</th>
                     <th>condition</th>
                     <th>dangerous</th>
+                    <th>status</th>
                 </tr>
             </thead>
             <tbody>

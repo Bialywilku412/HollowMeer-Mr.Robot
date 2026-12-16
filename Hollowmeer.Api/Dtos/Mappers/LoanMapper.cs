@@ -7,7 +7,7 @@ public static class LoanMapper
     public static LoanDto ToDto(Loan loan, bool IsLate) => new()
     {
         Id = loan.Id,
-        Weapon =  WeaponMapper.ToDto(loan.Weapon),
+        Weapon =  WeaponMapper.ToDto(loan.Weapon, false),
         User = new UserDto
         {
             Id = loan.User.Id,

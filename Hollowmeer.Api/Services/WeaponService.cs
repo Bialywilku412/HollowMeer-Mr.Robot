@@ -20,20 +20,42 @@ public class WeaponService : IWeaponService
         _loans = loans;
     }
 
-    public async Task<List<WeaponDto>> GetAllAsync(string? search = null)
+    private static readonly string[] Statuses = { "available", "onloan", "retired" };
+
+    public async Task<List<WeaponDto>> GetAllAsync(string? search, string? status, bool? dangerous)
     {
+        if (status is not null && !Statuses.Contains(status))
+            throw new BadRequestException($"Unknown status '{status}'. Use available, onloan or retired.");
+
         var weapons = string.IsNullOrWhiteSpace(search)
             ? await _weapons.GetAllAsync()
-            : await _weapons.FindAsync(
-                b => b.Name.ToLower().Contains(search.ToLower()));
+            : await _weapons.FindAsync(w => w.Name.ToLower().Contains(search.ToLower()));
 
-        return weapons.Select(WeaponMapper.ToDto).ToList();
+        var openLoans = await _loans.FindAsync(l => l.ReturnedDate == null);
+        var onLoanIds = openLoans.Select(l => l.WeaponId).ToHashSet();
+
+        var result = weapons.Select(w => WeaponMapper.ToDto(w, onLoanIds.Contains(w.Id)));
+
+        result = status switch
+        {
+            "available" => result.Where(w => !w.IsRetired && !w.IsOnLoan),
+            "onloan" => result.Where(w => w.IsOnLoan),
+            "retired" => result.Where(w => w.IsRetired),
+            _ => result
+        };
+
+        if (dangerous == true)
+            result = result.Where(w => w.IsDangerous);
+
+        return result.ToList();
     }
 
     public async Task<WeaponDto?> GetByIdAsync(int id)
     {
-        var weapon = await _weapons.GetByIdAsync(id, b => b.WeaponType, b => b.WeaponCondition);
-        return weapon is null ? null : WeaponMapper.ToDto(weapon);
+        var weapon = await _weapons.GetByIdAsync(id);
+        if (weapon is null) return null;
+        var onLoan = await IsOnLoanAsync(weapon.Id);
+        return WeaponMapper.ToDto(weapon, onLoan);
     }
 
     public async Task<WeaponDto> CreateAsync(CreateWeaponDto dto)
@@ -52,7 +74,7 @@ public class WeaponService : IWeaponService
 
         _weapons.Add(weapon);
         await _weapons.SaveChangesAsync();
-        return WeaponMapper.ToDto(weapon);
+        return WeaponMapper.ToDto(weapon, false);
     }
 
     public async Task<WeaponDto?> UpdateAsync(int id, UpdateWeaponDto dto)
@@ -60,6 +82,7 @@ public class WeaponService : IWeaponService
         var weapon = await _weapons.GetByIdAsync(id);
         if (weapon is null) return null;
 
+        var onLoan = await IsOnLoanAsync(weapon.Id);
         var weaponType = await GetRequiredWeaponTypeAsync(dto.WeaponTypeId);
         var weaponCondition = await GetRequiredWeaponConditionAsync(dto.WeaponConditionId);
 
@@ -70,7 +93,7 @@ public class WeaponService : IWeaponService
         weapon.Note = dto.Note;
 
         await _weapons.SaveChangesAsync();
-        return WeaponMapper.ToDto(weapon);
+        return WeaponMapper.ToDto(weapon, onLoan);
     }
 
     public async Task<bool> DeleteAsync(int id)
@@ -92,13 +115,11 @@ public class WeaponService : IWeaponService
         if (weapon.IsRetired)
             throw new ConflictException("This weapon is already retired.");
 
-        var onLoan = (await _loans.FindAsync(l => l.WeaponId == id && l.ReturnedDate == null)).Any();
-        if (onLoan)
-            throw new ConflictException("This weapon is on loan. It must be returned before it can be retired.");
+        var onLoan = await IsOnLoanAsync(weapon.Id);
 
         weapon.IsRetired = true;
         await _weapons.SaveChangesAsync();
-        return WeaponMapper.ToDto(weapon);
+        return WeaponMapper.ToDto(weapon, onLoan);
     }
 
     private async Task<WeaponType> GetRequiredWeaponTypeAsync(int weaponTypeId)
@@ -115,5 +136,13 @@ public class WeaponService : IWeaponService
         if (weaponCondition is null)
             throw new BadRequestException($"There is no weapon condition with id {weaponConditionId}");
         return weaponCondition;
+    }
+
+    private async Task<bool> IsOnLoanAsync(int weaponId)
+    {
+        var onLoan = (await _loans.FindAsync(l => l.WeaponId == weaponId && l.ReturnedDate == null)).Any();
+        if (onLoan)
+            throw new ConflictException("This weapon is on loan. It must be returned before it can be retired.");
+        return onLoan;
     }
 }

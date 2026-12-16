@@ -4,7 +4,7 @@ namespace Hollowmeer.Api.Dtos;
 
 public static class WeaponMapper
 {
-    public static WeaponDto ToDto(Weapon weapon) => new()
+    public static WeaponDto ToDto(Weapon weapon, bool isOnLoan) => new()
     {
         Id = weapon.Id,
         Name = weapon.Name,
@@ -19,6 +19,7 @@ public static class WeaponMapper
             Name = weapon.WeaponCondition.Name
         },
         IsDangerous = weapon.IsDangerous,
+        IsOnLoan = isOnLoan,
         IsRetired = weapon.IsRetired,
         Note = weapon.Note
     };

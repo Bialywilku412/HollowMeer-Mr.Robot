@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useFetch } from "../../hooks/useFetch";
 import { useSave } from "../../hooks/useSave";
 import type { WeaponData } from "../../api/weapons";

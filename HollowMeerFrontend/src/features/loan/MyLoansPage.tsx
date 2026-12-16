@@ -8,18 +8,34 @@ import type { Loan } from "../../types/Loan";
 import type { ReturnLoanData } from "../../api/loans";
 
 export default function MyLoansPage() {
-    const { openLoans, pastLoans, loading, error, saving, saveError, returnWeapon } = useMyLoans();
-    const { data: conditions } = useFetch(() => conditionsApi.getAll(), []);
+    const {
+        openLoans,
+        pastLoans, 
+        loading, 
+        error, 
+        saving, 
+        saveError, 
+        returnWeapon 
+    } = useMyLoans();
+
+    const {
+        data: conditions
+    } = useFetch(() => conditionsApi.getAll(), []);
+
     const [returning, setReturning] = useState<Loan | null>(null);
 
     async function handleReturn(data: ReturnLoanData) {
         if (!returning) return false;
+
         const ok = await returnWeapon(returning.id, data);
+
         if (ok) setReturning(null);
+        
         return ok;
     }
 
     if (loading) return <p>Loading...</p>;
+
     if (error) return <p>{error}</p>;
 
     return (

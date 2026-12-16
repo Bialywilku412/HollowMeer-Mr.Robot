@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import { useAuth } from "../../auth/AuthContext";
 import { useBeast } from "./useBeast";
 import { type BeastData } from "../../api/beasts";
 import BeastAddModal from "./BeastiaryAddModal";
@@ -8,6 +9,7 @@ import "../armoury/Armoury.css";
 function BeastiaryDetailPage()
 {
     const { id } = useParams();
+    const { user } = useAuth();
     const navigate = useNavigate();
     const {
             beast,
@@ -66,9 +68,15 @@ function BeastiaryDetailPage()
                     )}
                 <div className="detail-actions">
                     <Link className="btn" to="/beastiary">Back to beastiary</Link>
-                    <button className="btn btn--danger" onClick={handleDelete}>delete</button>
-                    <button className="btn" onClick={() => setShowModal(true)}>Edit</button>
-                    <button className="btn btn--danger" onClick={handleToggleDangerous}>Toogle dangerous</button>
+                    {user?.role === "quartermaster" && (
+                        <button className="btn btn--danger" onClick={handleDelete}>delete</button>
+                    )}
+                    {user?.role === "quartermaster" && (
+                        <button className="btn" onClick={() => setShowModal(true)}>Edit</button>
+                    )}
+                    {user?.role === "quartermaster" && (
+                        <button className="btn btn--danger" onClick={handleToggleDangerous}>Toogle dangerous</button>
+                    )}
                 </div>
             </div>
         </>

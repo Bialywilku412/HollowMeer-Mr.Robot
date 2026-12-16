@@ -1,6 +1,6 @@
-import { Link } from "react-router";
 import { useFetch } from "../../hooks/useFetch";
 import * as loansApi from "../../api/loans";
+import LoanTable from "./LoanTable";
 
 export default function LateLoansPage() {
     const {
@@ -18,24 +18,9 @@ export default function LateLoansPage() {
             {!loans || loans.length === 0 ? (
                 <p>Everything is back on time.</p>
             ) : (
-                <table className="loan-history">
-                    <thead>
-                        <tr>
-                            <th>Weapon</th>
-                            <th>Adventurer</th>
-                            <th>Since</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {loans.map(loan => (
-                            <tr key={loan.id} className="late">
-                                <td><Link to={`/armoury/${loan.weapon.id}`}>{loan.weapon.name}</Link></td>
-                                <td>{loan.user.username}</td>
-                                <td>{loan.startDate}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+                <LoanTable
+                    loans={loans ?? []}
+                />
             )}
         </div>
     );

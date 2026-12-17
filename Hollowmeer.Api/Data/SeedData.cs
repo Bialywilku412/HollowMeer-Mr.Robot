@@ -168,6 +168,7 @@ public static class SeedData
         }
         await context.SaveChangesAsync();
         await SeedArmouryAsync(context);
+        await SeedGuildAsync(context);
     }
      private static async Task SeedArmouryAsync(AppDbContext context)
     {
@@ -270,6 +271,127 @@ public static class SeedData
             Returned("quartermaster", "Old buckler", 150, 140, "Strap torn and wood split. Not safe anymore."),
             Returned("knight", "Cracked crossbow", 300, 290, "Stock cracked during the sword-and-crossbow drill. Must be retired."),
             Returned(wanderer, "Shortsword I", 45, 40, "Took it all the way to the northern range and back. Blade is fine, scabbard is scratched, the leather on the grip is starting to wear and someone carved a small wolf into the pommel. Not me.")
+        );
+        await context.SaveChangesAsync();
+    }
+
+    private static async Task SeedGuildAsync(AppDbContext context)
+    {
+        var members = new (string Username, bool IsTrained)[]
+        {
+            ("aldric", true),
+            ("brenna", true),
+            ("corwin", false),
+            ("dagny", true),
+            ("elowen", false),
+            ("fenwick", false),
+            ("gisela", true),
+            ("hamund", false),
+            ("isolde", true),
+            ("jory", false),
+            ("kestrel", true),
+            ("lio", false),
+            ("maren", false),
+            ("niall", true),
+            ("odette", false),
+            ("pip", false)
+        };
+
+        foreach (var (username, isTrained) in members)
+        {
+            if (!await context.Users.AnyAsync(u => u.Username == username))
+            {
+                context.Users.Add(new User
+                {
+                    Username = username,
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(username),
+                    IsTrained = isTrained
+                });
+            }
+        }
+
+        var extraRegions = new[] { "Southern hills", "Mill ford", "Old watchtower", "Salt flats" };
+        foreach (var name in extraRegions)
+        {
+            if (!await context.Regions.AnyAsync(r => r.Name == name))
+                context.Regions.Add(new Region { Name = name });
+        }
+        await context.SaveChangesAsync();
+
+        var region = await context.Regions.ToDictionaryAsync(r => r.Name);
+
+        var extraBeasts = new List<Beast>
+        {
+            new() { Name = "Wolf", Region = region["Southern hills"], Description = "A lone old wolf that follows travellers but never attacks.", IsDangerous = false, ImageUrl = "" },
+            new() { Name = "Marsh troll", Region = region["Marsh"], Description = "Lives under the plank path and demands a toll in bread.", IsDangerous = true, ImageUrl = null },
+            new() { Name = "Giant toad", Region = region["Marsh"], Description = "Swallows lanterns. Harmless otherwise.", IsDangerous = false, ImageUrl = "" },
+            new() { Name = "Will-o'-the-wisp", Region = region["Marsh"], Description = "Leads people off the path at dusk.", IsDangerous = false, ImageUrl = null },
+            new() { Name = "Stone giant", Region = region["Northern range"], Description = "Throws boulders when woken. Sleeps most of the year.", IsDangerous = true, ImageUrl = "" },
+            new() { Name = "Cave bear", Region = region["Old mines"], Description = "Moved into the lower shaft last winter.", IsDangerous = true, ImageUrl = null },
+            new() { Name = "Bandit ghost", Region = region["Old watchtower"], Description = "Still guards the tower he died in. Rattles chains, mostly.", IsDangerous = false, ImageUrl = "" },
+            new() { Name = "Harpy", Region = region["Old watchtower"], Description = "Nests on the roof and steals anything shiny.", IsDangerous = true, ImageUrl = null },
+            new() { Name = "Salt wyrm", Region = region["Salt flats"], Description = "Burrows under the crust and comes up under carts.", IsDangerous = true, ImageUrl = "" },
+            new() { Name = "Dust imp", Region = region["Salt flats"], Description = "Steals boots while you sleep.", IsDangerous = false, ImageUrl = null },
+            new() { Name = "River nixie", Region = region["Mill ford"], Description = "Sings from under the bridge; the miller's boy has stopped listening.", IsDangerous = false, ImageUrl = "" },
+            new() { Name = "Boar of the meadows", Region = region["Western meadows"], Description = "Twice the size of a normal boar and twice as angry.", IsDangerous = true, ImageUrl = null },
+            new() { Name = "The very old and very patient spider of the southern hills", Region = region["Southern hills"], Description = "Has been weaving the same web across the hill pass for longer than the guild exists.", IsDangerous = true, ImageUrl = "" }
+        };
+
+        foreach (var beast in extraBeasts)
+        {
+            if (!await context.Beasts.AnyAsync(b => b.Name == beast.Name && b.RegionId == beast.Region.Id))
+                context.Beasts.Add(beast);
+        }
+        await context.SaveChangesAsync();
+
+        if (await context.Quests.CountAsync() >= 10)
+            return;
+
+        var users = await context.Users.ToDictionaryAsync(u => u.Username);
+        var beasts = await context.Beasts.ToListAsync();
+        var today = DateTime.UtcNow.Date;
+
+        Beast B(string name, string regionName) => beasts.First(b => b.Name == name && b.Region.Name == regionName);
+        List<User> U(params string[] names) => names.Select(n => users[n]).ToList();
+
+        Quest Q(string name, string host, string village, string description, int departsInDays, int days, int partySize, bool cancelled, List<Beast> questBeasts, List<User> party) => new()
+        {
+            Name = name,
+            Host = users[host],
+            Village = village,
+            Description = description,
+            DepartureDate = today.AddDays(departsInDays),
+            Date = days,
+            PartySize = partySize,
+            Reward = 0,
+            IsCancelled = cancelled,
+            Beasts = questBeasts,
+            Participants = party
+        };
+
+        context.Quests.AddRange(
+            Q("Wolves of the forest road", "ranger", "Ashby", "The same farmer as last month: the wolves are back at his sheep.", 3, 2, 4, false, new() { B("Wolf", "Forest road") }, U("aldric", "corwin")),
+            Q("The wyvern and the market", "knight", "Marshgate", "The wyvern comes every market day. Two parties tried in winter.", 7, 4, 6, false, new() { B("Wyvern", "Marsh") }, U("brenna", "dagny", "gisela")),
+            Q("Midnight at the mill", "cleric", "Fordham", "A ghost stops the mill wheel at midnight.", 1, 1, 3, false, new() { B("Mill ghost", "Ford") }, U("elowen")),
+            Q("Kobolds in the lower shaft", "isolde", "Coppermouth", "Lanterns and picks keep disappearing in the old mines.", 10, 3, 5, false, new() { B("Mine kobold", "Old mines"), B("Shadow marten", "Old mines") }, U("fenwick", "jory")),
+            Q("The cave bear", "dagny", "Coppermouth", "Something big has moved into the lower shaft.", 14, 3, 4, false, new() { B("Cave bear", "Old mines") }, U("kestrel", "niall")),
+            Q("Toll under the planks", "gisela", "Marshgate", "The marsh troll wants bread again. The baker refuses.", 5, 2, 4, false, new() { B("Marsh troll", "Marsh") }, U("aldric")),
+            Q("Lights in the marsh", "brenna", "Marshgate", "Two children followed the lights and came back at dawn.", 2, 1, 3, false, new() { B("Will-o'-the-wisp", "Marsh") }, new()),
+            Q("Serpent on the jetty", "niall", "Lakeside", "Fishermen are pulled off the jetty.", 21, 5, 6, false, new() { B("Horned lake serpent", "Lake") }, U("isolde", "kestrel", "brenna", "knight")),
+            Q("Boulders on the pass", "aldric", "High Cairn", "The stone giant woke up early this year.", 30, 6, 6, false, new() { B("Stone giant", "Northern range") }, U("dagny", "niall")),
+            Q("The harpy's nest", "kestrel", "Towerfoot", "Everything shiny in the village is gone.", 9, 2, 4, false, new() { B("Harpy", "Old watchtower") }, U("gisela")),
+            Q("Chains in the tower", "corwin", "Towerfoot", "The bandit ghost scares the shepherds. Probably harmless.", 4, 1, 3, false, new() { B("Bandit ghost", "Old watchtower") }, U("pip", "lio")),
+            Q("Carts under the crust", "ranger", "Saltwell", "Three carts lost to the salt wyrm this month.", 18, 4, 5, false, new() { B("Salt wyrm", "Salt flats") }, U("aldric", "isolde")),
+            Q("Missing boots", "pip", "Saltwell", "Dust imps took every boot in the inn.", 6, 1, 2, false, new() { B("Dust imp", "Salt flats") }, new()),
+            Q("Song under the bridge", "maren", "Fordham", "The nixie sings and the miller's boy keeps walking into the river.", 8, 1, 3, false, new() { B("River nixie", "Mill ford") }, U("odette")),
+            Q("The angry boar", "knight", "Westfield", "It flattened a fence and a scarecrow.", 12, 2, 4, false, new() { B("Boar of the meadows", "Western meadows") }, U("brenna")),
+            Q("Rabbit of the western meadows", "warrior", "Westfield", "Nobody believes the farmer. Go and see.", 15, 1, 3, false, new() { B("Rabbit", "Western meadows") }, U("hamund", "maren")),
+            Q("The web over the hill pass", "isolde", "Southbrook", "Traders refuse the southern pass because of the spider.", 40, 7, 6, false, new() { B("The very old and very patient spider of the southern hills", "Southern hills") }, U("gisela", "kestrel", "niall")),
+            Q("Wolves of the northern range", "dagny", "High Cairn", "Bigger, greyer wolves than on the forest road.", -20, 3, 4, false, new() { B("Wolf", "Northern range") }, U("aldric", "ranger")),
+            Q("Mounds at night", "cleric", "Westvale", "The grave warden walked as far as the village.", -10, 2, 4, false, new() { B("Grave warden", "West valley") }, U("isolde")),
+            Q("Lantern thief", "jory", "Coppermouth", "Cancelled: the lanterns were found in the storeroom.", 3, 1, 2, true, new() { B("Mine kobold", "Old mines") }, new()),
+            Q("Iron beetles in the quarry", "niall", "High Cairn", "Cancelled: the quarry is flooded until spring.", 11, 3, 4, true, new() { B("Iron beetle", "Northern range") }, U("dagny")),
+            Q("A walk past the oak keeper", "lio", "Ashby", "Escort the miller's cart along the forest road. Stay on the path.", 0, 1, 2, false, new() { B("Oak keeper", "Forest road") }, new())
         );
         await context.SaveChangesAsync();
     }

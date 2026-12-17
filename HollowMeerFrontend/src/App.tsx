@@ -20,6 +20,7 @@ import { QuestDetailsPage } from "./features/Quest/QuestDetailPage";
 import ChangeProfilePage from "./pages/ChangeProfilePage";
 import MyLoansPage from "./features/loan/MyLoansPage";
 import LateLoansPage from "./features/loan/LateLoansPage";
+import AllLoansPage from "./features/loan/AllLoansPage";
 
 
 
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="armoury/loans" element={<MyLoansPage />}/>
           <Route path="armoury/late" element={<LateLoansPage />}/>
           <Route path="archive" element={<Archive />} />
+          <Route path="armoury/loans/all" element={<AllLoansPage />} />
           <Route path="armoury/:id" element={<ArmouryWeaponDetailPage />} />
           <Route path="beastiary" element={<BeastiaryPage />}/>
           <Route path="beastiary/:id" element={<BeastiaryDetailPage />} />

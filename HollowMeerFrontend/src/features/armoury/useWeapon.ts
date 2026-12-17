@@ -26,12 +26,6 @@ export function useWeapon(id: number) {
       }, "Could not retire the weapon.");
   }
 
-  function deleteWeapon() {
-      return runSave(async () => {
-        await weaponsApi.remove(id);
-      }, "Could not delete the weapon.");
-  }
-
   return {
       weapon,
       loading,
@@ -39,7 +33,6 @@ export function useWeapon(id: number) {
       saving,
       saveError,
       updateWeapon,
-      deleteWeapon,
       retireWeapon
   };
 }

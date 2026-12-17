@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link } from 'react-router';
 import { useAuth } from "../auth/AuthContext";
@@ -45,17 +44,17 @@ function Navbar() {
                 <ul className={`navbar-list ${menuOpen ? 'show' : ''}`}>
                     <li><NavLink className='btn' to="/beastiary">Beastiary</NavLink></li>
                     <li><NavLink className='btn' to="/locations">Locations</NavLink></li>
-                    <li><NavLink className='btn' to="/armoury">Armoury</NavLink></li>
+                    <li><NavLink className='btn' to="/armoury" end>Armoury</NavLink></li>
                     <li><NavLink className='btn' to="/quests">Quests</NavLink></li>
                     <li><NavLink className='btn' to="/archive">Archive</NavLink></li>
                     <li><NavLink className='btn' to="/yard">The Yard</NavLink></li>
                     <li><NavLink className='btn' to="/about">About us</NavLink></li>
                     <li><NavLink className='btn' to="/members">Members</NavLink></li>
                     {user && (
-                        <li><NavLink className='btn' to="/armoury/loans">My loans</NavLink></li>
+                        <li><NavLink className='btn' to="/armoury/loans" end>My loans</NavLink></li>
                     )}
                     {user?.role === "quartermaster" && (
-                        <li><NavLink className='btn' to="/armoury/late">Late loans</NavLink></li>
+                        <li><NavLink className='btn' to="/armoury/loans/all" end>All loans</NavLink></li>
                     )}
                 </ul>
             </nav>

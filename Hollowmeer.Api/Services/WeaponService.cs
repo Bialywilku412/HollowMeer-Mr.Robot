@@ -115,11 +115,12 @@ public class WeaponService : IWeaponService
         if (weapon.IsRetired)
             throw new ConflictException("This weapon is already retired.");
 
-        var onLoan = await IsOnLoanAsync(weapon.Id);
+        if (await IsOnLoanAsync(weapon.Id))
+            throw new ConflictException("This weapon is on loan. It must be returned before it can be retired.");
 
         weapon.IsRetired = true;
         await _weapons.SaveChangesAsync();
-        return WeaponMapper.ToDto(weapon, onLoan);
+        return WeaponMapper.ToDto(weapon, false);
     }
 
     private async Task<WeaponType> GetRequiredWeaponTypeAsync(int weaponTypeId)
@@ -139,10 +140,5 @@ public class WeaponService : IWeaponService
     }
 
     private async Task<bool> IsOnLoanAsync(int weaponId)
-    {
-        var onLoan = (await _loans.FindAsync(l => l.WeaponId == weaponId && l.ReturnedDate == null)).Any();
-        if (onLoan)
-            throw new ConflictException("This weapon is on loan. It must be returned before it can be retired.");
-        return onLoan;
-    }
+        => (await _loans.FindAsync(l => l.Id == weaponId && l.ReturnedDate == null)).Any();
 }

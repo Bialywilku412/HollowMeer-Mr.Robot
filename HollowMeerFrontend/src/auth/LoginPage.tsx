@@ -22,7 +22,7 @@ export function LoginPage() {
     }
 
   return (
-    <div>
+    <div className="parchment">
       <h1>Log in</h1>
       <form onSubmit={handleSubmit}>
         <input

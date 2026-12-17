@@ -118,6 +118,13 @@
     justify-content: flex-start;
 }
 
+.hint {
+    margin-top: var(--space-s);
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--color-ink-light);
+}
+
 .weapon-detail {
     max-width: 500px;
     margin: 2rem auto;

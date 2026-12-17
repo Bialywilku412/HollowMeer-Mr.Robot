@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { useWeapon } from "./useWeapon";
 import { useAuth } from "../../auth/AuthContext";
 import { type WeaponData } from "../../api/weapons";
@@ -11,14 +11,12 @@ function ArmouryWeaponDetailPage()
 {   
     const { user } = useAuth();
     const { id } = useParams();
-    const navigate = useNavigate();
     const {
             weapon,
             loading,
             error,
             saveError,
             updateWeapon,
-            deleteWeapon,
             retireWeapon
         } = useWeapon(Number(id));
     const {
@@ -30,11 +28,6 @@ function ArmouryWeaponDetailPage()
         borrowWeapon,
         } = useWeaponLoans(Number(id));
     const [showModal, setShowModal] = useState(false);
-        
-    async function handleDelete() {
-        const response = await deleteWeapon();
-        if (response) navigate("/armoury");
-    }
 
     async function handleUpdate(data: WeaponData) {
         const response = await updateWeapon(data);
@@ -49,6 +42,12 @@ function ArmouryWeaponDetailPage()
     if (error || !weapon) {
         return <p>{error ?? "Weapon not found."}</p>;
     }
+
+    const blockedReason = weapon.isRetired
+    ? "This weapon is retired and can no longer be borrowed."
+    : openLoan
+        ? `This weapon is on loan to ${openLoan.user.username}.`
+        : null;
 
     return(
         <>
@@ -79,22 +78,20 @@ function ArmouryWeaponDetailPage()
                 <div className="detail-actions">
                     <Link className="btn" to="/armoury">Back to weapons</Link>
                     {user?.role === "quartermaster" && (
-                        <button className="btn btn--danger" onClick={handleDelete}>delete</button>
+                        <button className="btn" onClick={() => setShowModal(true)}>Edit</button>
                     )}
                     {user?.role === "quartermaster" && (
                         <button className="btn btn--danger" onClick={retireWeapon} disabled={weapon.isRetired || openLoan !== null}>Retire</button>
                     )}
-                    {user?.role === "quartermaster" && (
-                        <button className="btn" onClick={() => setShowModal(true)}>Edit</button>
-                    )}
                     <button
                         className="btn"
                         onClick={borrowWeapon}
-                        disabled={borrowing || weapon.isRetired || openLoan !== null}
+                        disabled={borrowing || blockedReason !== null}
                     >
                         {borrowing ? "Borrowing..." : "Borrow"}
                     </button>
                 </div>
+                {blockedReason && <p className="hint">{blockedReason}</p>}
                 <h3>Loan history</h3>
                     {loansLoading ? (
                         <p>Loading...</p>

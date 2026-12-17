@@ -135,7 +135,7 @@ public static class SeedData
                 new Beast { Name = "Wolf", Region = region["Northern range"], Description = "Bigger and greyer than the wolves of the forest road.", ImageUrl = "" },
                 new Beast { Name = "Wyvern", Region = region["Marsh"], Description = "Has learned which day the market is.", ImageUrl = "/beasts/asdraak.svg" },
                 new Beast { Name = "Mill ghost", Region = region["Ford"], Description = "Stops the mill wheel at midnight.", ImageUrl = "/beasts/mistkruiper.svg" },
-                new Beast { Name = "Rabbit", Region = region["Western meadows"], Description = "Nobody believes it until they have been to the western meadows.", ImageUrl = "" },
+                new Beast { Name = "Rabbit", Region = region["Western meadows"], Description = "Nobody believes it until they have been to the western meadows.", ImageUrl = "/beasts/weidekonijn.svg" },
                 new Beast { Name = "Grave warden", Region = region["West valley"], Description = "Guards the burial mounds; only comes out at night.", ImageUrl = "/beasts/grafwachter.svg" },
                 new Beast { Name = "Iron beetle", Region = region["Northern range"], Description = "A shell so hard that swords glance off it.", ImageUrl = "/beasts/ijzerkever.svg" },
                 new Beast { Name = "Horned lake serpent", Region = region["Lake"], Description = "Pulls fishermen off the jetty into the water.", ImageUrl = "/beasts/meerhoornslang.svg" },
@@ -323,18 +323,18 @@ public static class SeedData
         var extraBeasts = new List<Beast>
         {
             new() { Name = "Wolf", Region = region["Southern hills"], Description = "A lone old wolf that follows travellers but never attacks.", IsDangerous = false, ImageUrl = "" },
-            new() { Name = "Marsh troll", Region = region["Marsh"], Description = "Lives under the plank path and demands a toll in bread.", IsDangerous = true, ImageUrl = null },
-            new() { Name = "Giant toad", Region = region["Marsh"], Description = "Swallows lanterns. Harmless otherwise.", IsDangerous = false, ImageUrl = "" },
-            new() { Name = "Will-o'-the-wisp", Region = region["Marsh"], Description = "Leads people off the path at dusk.", IsDangerous = false, ImageUrl = null },
-            new() { Name = "Stone giant", Region = region["Northern range"], Description = "Throws boulders when woken. Sleeps most of the year.", IsDangerous = true, ImageUrl = "" },
-            new() { Name = "Cave bear", Region = region["Old mines"], Description = "Moved into the lower shaft last winter.", IsDangerous = true, ImageUrl = null },
-            new() { Name = "Bandit ghost", Region = region["Old watchtower"], Description = "Still guards the tower he died in. Rattles chains, mostly.", IsDangerous = false, ImageUrl = "" },
-            new() { Name = "Harpy", Region = region["Old watchtower"], Description = "Nests on the roof and steals anything shiny.", IsDangerous = true, ImageUrl = null },
-            new() { Name = "Salt wyrm", Region = region["Salt flats"], Description = "Burrows under the crust and comes up under carts.", IsDangerous = true, ImageUrl = "" },
-            new() { Name = "Dust imp", Region = region["Salt flats"], Description = "Steals boots while you sleep.", IsDangerous = false, ImageUrl = null },
-            new() { Name = "River nixie", Region = region["Mill ford"], Description = "Sings from under the bridge; the miller's boy has stopped listening.", IsDangerous = false, ImageUrl = "" },
-            new() { Name = "Boar of the meadows", Region = region["Western meadows"], Description = "Twice the size of a normal boar and twice as angry.", IsDangerous = true, ImageUrl = null },
-            new() { Name = "The very old and very patient spider of the southern hills", Region = region["Southern hills"], Description = "Has been weaving the same web across the hill pass for longer than the guild exists.", IsDangerous = true, ImageUrl = "" }
+            new() { Name = "Marsh troll", Region = region["Marsh"], Description = "Lives under the plank path and demands a toll in bread.", IsDangerous = true, ImageUrl = "/beasts/moerastrol.svg" },
+            new() { Name = "Giant toad", Region = region["Marsh"], Description = "Swallows lanterns. Harmless otherwise.", IsDangerous = false, ImageUrl = "/beasts/reuzenpad.svg" },
+            new() { Name = "Will-o'-the-wisp", Region = region["Marsh"], Description = "Leads people off the path at dusk.", IsDangerous = false, ImageUrl = "/beasts/dwaallicht.svg" },
+            new() { Name = "Stone giant", Region = region["Northern range"], Description = "Throws boulders when woken. Sleeps most of the year.", IsDangerous = true, ImageUrl = "/beasts/steenreus.svg" },
+            new() { Name = "Cave bear", Region = region["Old mines"], Description = "Moved into the lower shaft last winter.", IsDangerous = true, ImageUrl = "/beasts/holenbeer.svg" },
+            new() { Name = "Bandit ghost", Region = region["Old watchtower"], Description = "Still guards the tower he died in. Rattles chains, mostly.", IsDangerous = false, ImageUrl = "/beasts/struikroversgeest.svg" },
+            new() { Name = "Harpy", Region = region["Old watchtower"], Description = "Nests on the roof and steals anything shiny.", IsDangerous = true, ImageUrl = "/beasts/harpij.svg" },
+            new() { Name = "Salt wyrm", Region = region["Salt flats"], Description = "Burrows under the crust and comes up under carts.", IsDangerous = true, ImageUrl = "/beasts/zoutworm.svg" },
+            new() { Name = "Dust imp", Region = region["Salt flats"], Description = "Steals boots while you sleep.", IsDangerous = false, ImageUrl = "/beasts/stofduivel.svg" },
+            new() { Name = "River nixie", Region = region["Mill ford"], Description = "Sings from under the bridge; the miller's boy has stopped listening.", IsDangerous = false, ImageUrl = "/beasts/riviernikker.svg" },
+            new() { Name = "Boar of the meadows", Region = region["Western meadows"], Description = "Twice the size of a normal boar and twice as angry.", IsDangerous = true, ImageUrl = "/beasts/wildzwijn.svg" },
+            new() { Name = "The very old and very patient spider of the southern hills", Region = region["Southern hills"], Description = "Has been weaving the same web across the hill pass for longer than the guild exists.", IsDangerous = true, ImageUrl = "/beasts/heuvelspin.svg" }
         };
 
         foreach (var beast in extraBeasts)

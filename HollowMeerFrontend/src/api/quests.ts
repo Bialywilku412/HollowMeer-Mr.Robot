@@ -134,7 +134,8 @@ export async function remove(id: number): Promise<void> {
     }
 }
 
-export async function join(id: number): Promise<void> {
+// Request to join a quest
+export async function requestToJoin(id: number): Promise<void> {
     const response = await fetch(`${baseUrl}/api/quests/${id}/join`, {
         method: "POST",
         headers: authHeaders(),
@@ -145,6 +146,7 @@ export async function join(id: number): Promise<void> {
     }
 }
 
+// Leave a quest
 export async function leave(id: number): Promise<void> {
     const response = await fetch(`${baseUrl}/api/quests/${id}/leave`, {
         method: "DELETE",
@@ -154,4 +156,9 @@ export async function leave(id: number): Promise<void> {
     if (!response.ok) {
         throw await errorFromResponse(response);
     }
+}
+
+// Backwards-compatible alias for existing components
+export async function join(id: number): Promise<void> {
+    return requestToJoin(id);
 }

@@ -199,6 +199,10 @@ public class QuestService : IQuestService
 
         return ToDto(quest);
     }
+    private static bool IsUserInQuest(Quest quest, int userId)
+    {
+        return quest.Participants.Any(p => p.Id == userId);
+    }
 
     private static QuestDto ToDto(Quest quest)
     {
@@ -230,17 +234,18 @@ public class QuestService : IQuestService
 
             DepartureDate = quest.DepartureDate,
             Date = quest.Date,
-            PartySize = quest.PartySize,
-            Reward = quest.Reward,
-            IsCancelled = quest.IsCancelled,
-
             Participants = quest.Participants?.Select(p => new UserDto
             {
                 Id = p.Id,
                 Username = p.Username,
                 Role = p.Role,
                 ProfilePictureUrl = p.ProfilePictureUrl
-            }).ToList() ?? new List<UserDto>()
+            }).ToList() ?? new List<UserDto>(),
+            PartySize = quest.PartySize,
+            Reward = quest.Reward,
+            IsCancelled = quest.IsCancelled,
+
+            
         };
     }
 }

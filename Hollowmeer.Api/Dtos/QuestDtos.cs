@@ -1,3 +1,5 @@
+using Hollowmeer.Api.Models;
+
 namespace Hollowmeer.Api.Dtos;
 
 public record QuestDto
@@ -10,10 +12,11 @@ public record QuestDto
     public List<BeastDto> Beasts { get; init; } = new();
     public DateTime DepartureDate { get; init; }
     public int Date { get; init; }
+    public List<UserDto> Participants { get; init; } = new();
     public int PartySize { get; init; }
     public int Reward { get; init; }
     public bool IsCancelled { get; init; }
-    public List<UserDto> Participants { get; init; } = new();
+    
 }
 
 public record CreateQuestDto

@@ -154,6 +154,13 @@
 
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.ducat
+{
+    display: inline;
+    max-width: 30px;
+    max-height: 30px;
+    margin-top: 30px;
+}
 
 .quest-card:hover {
     transform: translateY(-3px);
